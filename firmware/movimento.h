@@ -1,5 +1,6 @@
 #pragma once
 
+
 struct Movimento {
     int vertical;
     int horizontal;
@@ -17,6 +18,30 @@ struct Decisao {
     int intensidadeVertical;
     int intensidadeHorizontal;
 };
+
+struct ComandoMotores {
+    int esquerdo;
+    int direito;
+};
+
+ComandoMotores calcularComandoMotores(
+    int vertical,
+    int horizontal,
+    int percentualGiroNaCurva
+);
+
+enum SentidoMotor {
+    SEM_ACIONAMENTO,
+    FRENTE,
+    RE
+};
+
+struct SaidaMotor {
+    SentidoMotor sentido;
+    int intensidade;
+};
+
+SaidaMotor prepararSaidaMotor(int comando);
 
 bool comandoValido(Movimento recebido);
 bool joystickCentralizado(Movimento recebido);

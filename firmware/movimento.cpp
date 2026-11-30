@@ -35,6 +35,54 @@ int normalizarEixo(int valorEixo) {
     return intensidadePositiva * sinal;
 }
 
+ComandoMotores calcularComandoMotores(
+    int vertical,
+    int horizontal,
+    int percentualGiroNaCurva
+) {
+    if (percentualGiroNaCurva < 0) {
+        percentualGiroNaCurva = 0;
+    } else if (percentualGiroNaCurva > 100) {
+        percentualGiroNaCurva = 100;
+    }
+
+    int giro;
+
+    if (vertical == 0) {
+        giro = horizontal;
+    } else {
+        giro = horizontal * percentualGiroNaCurva / 100;
+
+        const int limiteGiro = vertical < 0 ? -vertical : vertical;
+
+        if (giro > limiteGiro) {
+            giro = limiteGiro;
+        } else if (giro < -limiteGiro) {
+            giro = -limiteGiro;
+        }
+    }
+
+    int esquerdo = vertical + giro;
+    int direito = vertical - giro;
+
+    const int magnitudeEsquerda =
+        esquerdo < 0 ? -esquerdo : esquerdo;
+    const int magnitudeDireita =
+        direito < 0 ? -direito : direito;
+
+    const int maiorComando =
+        magnitudeEsquerda > magnitudeDireita
+            ? magnitudeEsquerda
+            : magnitudeDireita;
+
+    if (maiorComando > 100) {
+        esquerdo = esquerdo * 100 / maiorComando;
+        direito = direito * 100 / maiorComando;
+    }
+
+    return {esquerdo, direito};
+}
+
 Decisao interpretarMovimento(Movimento recebido, bool &bloqueado) {
     Decisao resultado = {COMANDO_VALIDO, 0, 0};
 
@@ -60,4 +108,22 @@ Decisao interpretarMovimento(Movimento recebido, bool &bloqueado) {
     resultado.intensidadeVertical = normalizarEixo(recebido.vertical);
     resultado.intensidadeHorizontal = normalizarEixo(recebido.horizontal);
     return resultado;
+}
+
+SaidaMotor prepararSaidaMotor(int comando) {
+    if (comando > 100) {
+        comando = 100;
+    } else if (comando < -100) {
+        comando = -100;
+    }
+
+    if (comando > 0) {
+        return {FRENTE, comando};
+    }
+
+    if (comando < 0) {
+        return {RE, -comando};
+    }
+
+    return {SEM_ACIONAMENTO, 0};
 }

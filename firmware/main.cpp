@@ -6,6 +6,9 @@
 #include "movimento.h"
 #include "protocolo.h"
 
+constexpr uint32_t TEMPO_LIMITE_MS = 300;
+constexpr uint32_t ENCERRANDO_CONTROLE = 0xFFFFFFFF;
+constexpr int PERCENTUAL_GIRO_NA_CURVA = 50; // provisório; calibrar depois
 const char *nomeRede = "Grupo3_Balloone";
 const char *senhaRede = "12345678";
 
@@ -15,14 +18,18 @@ AsyncWebSocket websocket("/ws");
 constexpr uint32_t SEM_CONTROLADOR = 0;
 std::atomic<uint32_t> idControlador{SEM_CONTROLADOR};
 std::atomic<uint32_t> ultimaMensagemValidaMs{0};
-std::atomic<int> comandoVertical{0};
-std::atomic<int> comandoHorizontal{0};
+std::atomic<int> sentidoMotorEsquerdo{SEM_ACIONAMENTO};
+std::atomic<int> intensidadeMotorEsquerdo{0};
+std::atomic<int> sentidoMotorDireito{SEM_ACIONAMENTO};
+std::atomic<int> intensidadeMotorDireito{0};
 std::atomic<bool> freioAtivo{true};
 std::atomic<bool> joystickBloqueado{true};
 
 void pararComandoDeMovimento() {
-    comandoVertical = 0;
-    comandoHorizontal = 0;
+    sentidoMotorEsquerdo = SEM_ACIONAMENTO;
+    intensidadeMotorEsquerdo = 0;
+    sentidoMotorDireito = SEM_ACIONAMENTO;
+    intensidadeMotorDireito = 0;
     freioAtivo = true;
 }
 
@@ -31,7 +38,7 @@ void analisarMensagemDeControle(
     const uint8_t *dados,
     size_t tamanho
 ) {
-    char mensagem[32];
+    char mensagem[128];
 
     if (tamanho == 0 ||
         tamanho >= sizeof(mensagem) ||
@@ -79,8 +86,20 @@ void analisarMensagemDeControle(
         return;
     }
 
-    comandoVertical = decisao.intensidadeVertical;
-    comandoHorizontal = decisao.intensidadeHorizontal;
+    ComandoMotores comandos = calcularComandoMotores(
+        decisao.intensidadeVertical,
+        decisao.intensidadeHorizontal,
+        PERCENTUAL_GIRO_NA_CURVA
+    );
+
+    SaidaMotor saidaEsquerda = prepararSaidaMotor(comandos.esquerdo);
+    SaidaMotor saidaDireita = prepararSaidaMotor(comandos.direito);
+
+    sentidoMotorEsquerdo = saidaEsquerda.sentido;
+    intensidadeMotorEsquerdo = saidaEsquerda.intensidade;
+    sentidoMotorDireito = saidaDireita.sentido;
+    intensidadeMotorDireito = saidaDireita.intensidade;
+
     freioAtivo = false;
 }
 
@@ -154,14 +173,15 @@ void tratarEventoWebSocket(
 void setup() {
     Serial.begin(115200);
 
-    WiFi.begin(nomeRede, senhaRede);
-    while (WiFi.status() != WL_CONNECTED) {
-        delay(100);
-        Serial.print(".");
+    WiFi.mode(WIFI_AP);
+
+    if (!WiFi.softAP(nomeRede, senhaRede)) {
+        Serial.println("Falha ao iniciar o ponto de acesso");
+        return;
     }
 
-    Serial.print("\nIP: ");
-    Serial.println(WiFi.localIP());
+    Serial.print("Ponto de acesso ativo. IP: ");
+    Serial.println(WiFi.softAPIP());
 
     websocket.onEvent(tratarEventoWebSocket);
     servidorHttp.addHandler(&websocket);
@@ -170,5 +190,32 @@ void setup() {
 
 void loop() {
     websocket.cleanupClients();
+
+    const uint32_t idAtual = idControlador.load();
+
+    if (idAtual != SEM_CONTROLADOR &&
+        idAtual != ENCERRANDO_CONTROLE &&
+        millis() - ultimaMensagemValidaMs.load() >= TEMPO_LIMITE_MS) {
+
+        uint32_t idEsperado = idAtual;
+
+        if (idControlador.compare_exchange_strong(
+                idEsperado,
+                ENCERRANDO_CONTROLE
+            )) {
+            pararComandoDeMovimento();
+            joystickBloqueado = true;
+
+            AsyncWebSocketClient *cliente = websocket.client(idAtual);
+
+            if (cliente != nullptr) {
+                cliente->close(1001, "timeout");
+            }
+
+            idControlador = SEM_CONTROLADOR;
+            Serial.printf("Timeout do cliente #%u; controle liberado\n", idAtual);
+        }
+    }
+
     delay(10);
 }

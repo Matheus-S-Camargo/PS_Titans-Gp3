@@ -1,24 +1,28 @@
-#include <cstdio>
+#include <ArduinoJson.h>
 #include "protocolo.h"
 
 bool lerEixosDaMensagem(const char *mensagem, Movimento &movimento) {
-    int vertical;
-    int horizontal;
-    char caractereExtra;
+    StaticJsonDocument<192> documento;
 
-    int camposLidos = std::sscanf(
-        mensagem,
-        "D:%4d,%4d%c",
-        &vertical,
-        &horizontal,
-        &caractereExtra
-    );
+    const DeserializationError erro = deserializeJson(documento, mensagem);
 
-    if (camposLidos != 2) {
+    if (erro) {
         return false;
     }
 
-    movimento.vertical = vertical;
-    movimento.horizontal = horizontal;
+    const char *comando = documento["Comando"].as<const char *>();
+
+    if (comando == nullptr || comando[0] == '\0') {
+        return false;
+    }
+
+    if (!documento["EixoX"].is<int>() ||
+        !documento["EixoY"].is<int>()) {
+        return false;
+    }
+
+    movimento.horizontal = documento["EixoX"].as<int>();
+    movimento.vertical = documento["EixoY"].as<int>();
+
     return true;
 }
