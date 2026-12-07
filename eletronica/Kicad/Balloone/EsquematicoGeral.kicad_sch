@@ -4004,7 +4004,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Library:MOTOR_DC_WIRE"
 			(at 140.97 107.696 0)
 			(hide yes)
 			(show_name no)
@@ -4591,7 +4591,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Library:BAT_18650_WIRE"
 			(at 133.35 51.816 90)
 			(hide yes)
 			(show_name no)
@@ -5054,7 +5054,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Library:MOTOR_DC_WIRE"
 			(at 195.58 106.426 0)
 			(hide yes)
 			(show_name no)
@@ -5134,7 +5134,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Library:L298N_HW095"
 			(at 165.1 93.98 0)
 			(hide yes)
 			(show_name no)
