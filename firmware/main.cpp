@@ -11,7 +11,8 @@ constexpr uint32_t ENCERRANDO_CONTROLE = 0xFFFFFFFF;
 constexpr int PERCENTUAL_GIRO_NA_CURVA = 50; // provisório; calibrar depois
 const char *nomeRede = "Grupo3_Balloone";
 const char *senhaRede = "12345678";
-
+constexpr uint8_t PINO_LED_WIFI = 15;
+constexpr uint32_t INTERVALO_PISCA_LED_WIFI_MS = 500;
 AsyncWebServer servidorHttp(80);
 AsyncWebSocket websocket("/ws");
 
@@ -24,6 +25,31 @@ std::atomic<int> sentidoMotorDireito{SEM_ACIONAMENTO};
 std::atomic<int> intensidadeMotorDireito{0};
 std::atomic<bool> freioAtivo{true};
 std::atomic<bool> joystickBloqueado{true};
+bool pontoAcessoAtivo = false;
+bool estadoLedWifiAceso = false;
+uint32_t ultimaAlternanciaLedWifiMs = 0;
+
+void atualizarLedWifi() {
+    if (!pontoAcessoAtivo) {
+        digitalWrite(PINO_LED_WIFI, HIGH);
+        estadoLedWifiAceso = false;
+        return;
+    }
+
+    if (WiFi.softAPgetStationNum() > 0) {
+        digitalWrite(PINO_LED_WIFI, LOW);
+        estadoLedWifiAceso = true;
+        return;
+    }
+
+    const uint32_t agora = millis();
+
+    if (agora - ultimaAlternanciaLedWifiMs >= INTERVALO_PISCA_LED_WIFI_MS) {
+        ultimaAlternanciaLedWifiMs = agora;
+        estadoLedWifiAceso = !estadoLedWifiAceso;
+        digitalWrite(PINO_LED_WIFI, estadoLedWifiAceso ? LOW : HIGH);
+    }
+}
 
 void pararComandoDeMovimento() {
     sentidoMotorEsquerdo = SEM_ACIONAMENTO;
@@ -172,7 +198,8 @@ void tratarEventoWebSocket(
 
 void setup() {
     Serial.begin(115200);
-
+    pinMode(PINO_LED_WIFI, OUTPUT);
+    digitalWrite(PINO_LED_WIFI, HIGH);
     WiFi.mode(WIFI_AP);
 
     if (!WiFi.softAP(nomeRede, senhaRede)) {
@@ -180,6 +207,8 @@ void setup() {
         return;
     }
 
+    pontoAcessoAtivo = true;
+    ultimaAlternanciaLedWifiMs = millis();
     Serial.print("Ponto de acesso ativo. IP: ");
     Serial.println(WiFi.softAPIP());
 
@@ -189,6 +218,7 @@ void setup() {
 }
 
 void loop() {
+    atualizarLedWifi();
     websocket.cleanupClients();
 
     const uint32_t idAtual = idControlador.load();
