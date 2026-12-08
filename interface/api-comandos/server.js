@@ -1,14 +1,17 @@
 const http = require('http');
 const express = require('express');
 const cors = require('cors');
-const { WebSocketServer } = require('ws');
+const WebSocket = require('ws');
+const { WebSocketServer } = WebSocket;
 
 const PORT = process.env.PORT || 3001;
 const ORIGEM_PERMITIDA = process.env.CORS_ORIGIN || 'http://localhost:3000';
 const ROTA = '/endpoint-de-comando';
 const ROTA_WS = '/ws';
-const TEMPO_LIMITE_MS = Number(process.env.TEMPO_LIMITE_MS) || 1000;
-
+const TEMPO_LIMITE_MS = Number(process.env.TEMPO_LIMITE_MS) || 250;
+const INTERVALO_ENVIO_ESP_MS = 100;
+const ESP_WS_URL = process.env.ESP_WS_URL || '';
+const INTERVALO_RECONEXAO_ESP_MS = 2000;
 const PARADO = 'parado';
 const FORCA_MAX = 100;
 
@@ -31,9 +34,99 @@ app.use(express.json({ limit: '1kb' }));
 
 let estado = { comando: PARADO, eixoX: 0, eixoY: 0 };
 let watchdog = null;
+let espSocket = null;
+let espControleConcedido = false;
+let temporizadorReconexaoEsp = null;
 
 function enviarParaDispositivo({ comando, eixoX, eixoY }) {
-  // TODO: aqui entra o envio do comando e das forças para o dispositivo/robô
+  if (
+    !espControleConcedido ||
+    !espSocket ||
+    espSocket.readyState !== WebSocket.OPEN
+  ) {
+    return false;
+  }
+
+  const mensagem = {
+    Comando: comando,
+    EixoX: eixoX,
+    EixoY: eixoY,
+  };
+
+  espSocket.send(JSON.stringify(mensagem), (erro) => {
+    if (erro) {
+      console.error('[ESP] Falha ao enviar comando:', erro.message);
+    }
+  });
+
+  return true;
+}
+
+function agendarReconexaoEsp() {
+  if (!ESP_WS_URL || temporizadorReconexaoEsp) return;
+
+  temporizadorReconexaoEsp = setTimeout(() => {
+    temporizadorReconexaoEsp = null;
+    conectarEsp();
+  }, INTERVALO_RECONEXAO_ESP_MS);
+}
+
+function conectarEsp() {
+  if (!ESP_WS_URL) {
+    console.log('[ESP] Configure ESP_WS_URL para habilitar a conexão.');
+    return;
+  }
+
+  if (
+    espSocket &&
+    (espSocket.readyState === WebSocket.CONNECTING ||
+      espSocket.readyState === WebSocket.OPEN)
+  ) {
+    return;
+  }
+
+  console.log(`[ESP] Conectando em ${ESP_WS_URL}`);
+  const socket = new WebSocket(ESP_WS_URL);
+  espSocket = socket;
+
+  socket.on('open', () => {
+    console.log('[ESP] WebSocket conectado; aguardando autorização de controle.');
+  });
+
+  socket.on('message', (dados) => {
+    const mensagem = dados.toString();
+
+    if (mensagem === 'CONTROL:GRANTED') {
+      espControleConcedido = true;
+      console.log('[ESP] Controle concedido.');
+
+      // Começa parado e libera o bloqueio inicial do joystick no firmware.
+      aplicarComando(PARADO);
+      return;
+    }
+
+    if (mensagem === 'CONTROL:BUSY') {
+      espControleConcedido = false;
+      console.error('[ESP] Controle ocupado por outro cliente.');
+      socket.close();
+      return;
+    }
+
+        if (mensagem === 'PONG') return;
+  });
+
+  socket.on('close', () => {
+    if (espSocket !== socket) return;
+
+    espSocket = null;
+    espControleConcedido = false;
+    console.log('[ESP] WebSocket desconectado; tentando reconectar.');
+    agendarReconexaoEsp();
+  });
+
+  socket.on('error', (erro) => {
+    console.error('[ESP] Erro no WebSocket:', erro.message);
+  });
 }
 
 // Converte para inteiro em -100..100. Ausente vira 0; valor inválido vira null.
@@ -56,10 +149,32 @@ function aplicarComando(comando, eixoX = 0, eixoY = 0) {
   // Recarrega o watchdog a cada comando recebido
   clearTimeout(watchdog);
   watchdog = null;
+
   if (comando !== PARADO) {
     watchdog = setTimeout(() => aplicarComando(PARADO), TEMPO_LIMITE_MS);
   }
 }
+
+setInterval(() => {
+  if (
+    !espControleConcedido ||
+    !espSocket ||
+    espSocket.readyState !== WebSocket.OPEN
+  ) {
+    return;
+  }
+
+  if (estado.comando === PARADO) {
+    espSocket.send('PING', (erro) => {
+      if (erro) {
+        console.error('[ESP] Falha ao enviar PING:', erro.message);
+      }
+    });
+    return;
+  }
+
+  enviarParaDispositivo(estado);
+}, INTERVALO_ENVIO_ESP_MS);
 
 // Valida e aplica (usado por HTTP e WebSocket). Retorna true se foi aceito.
 function processar(body = {}) {
@@ -143,4 +258,5 @@ wss.on('connection', (ws) => {
 
 server.listen(PORT, () => {
   console.log(`API em http://localhost:${PORT}${ROTA} | WS em ws://localhost:${PORT}${ROTA_WS}`);
+  conectarEsp();
 });
