@@ -1,0 +1,221 @@
+#include <Arduino.h>
+#include <WiFi.h>
+#include <ESPAsyncWebServer.h>
+#include <atomic>
+#include <cstring>
+#include "movimento.h"
+#include "protocolo.h"
+
+constexpr uint32_t TEMPO_LIMITE_MS = 300;
+constexpr uint32_t ENCERRANDO_CONTROLE = 0xFFFFFFFF;
+constexpr int PERCENTUAL_GIRO_NA_CURVA = 50; // provisório; calibrar depois
+const char *nomeRede = "Grupo3_Balloone";
+const char *senhaRede = "12345678";
+
+AsyncWebServer servidorHttp(80);
+AsyncWebSocket websocket("/ws");
+
+constexpr uint32_t SEM_CONTROLADOR = 0;
+std::atomic<uint32_t> idControlador{SEM_CONTROLADOR};
+std::atomic<uint32_t> ultimaMensagemValidaMs{0};
+std::atomic<int> sentidoMotorEsquerdo{SEM_ACIONAMENTO};
+std::atomic<int> intensidadeMotorEsquerdo{0};
+std::atomic<int> sentidoMotorDireito{SEM_ACIONAMENTO};
+std::atomic<int> intensidadeMotorDireito{0};
+std::atomic<bool> freioAtivo{true};
+std::atomic<bool> joystickBloqueado{true};
+
+void pararComandoDeMovimento() {
+    sentidoMotorEsquerdo = SEM_ACIONAMENTO;
+    intensidadeMotorEsquerdo = 0;
+    sentidoMotorDireito = SEM_ACIONAMENTO;
+    intensidadeMotorDireito = 0;
+    freioAtivo = true;
+}
+
+void analisarMensagemDeControle(
+    AsyncWebSocketClient *cliente,
+    const uint8_t *dados,
+    size_t tamanho
+) {
+    char mensagem[128];
+
+    if (tamanho == 0 ||
+        tamanho >= sizeof(mensagem) ||
+        std::memchr(dados, '\0', tamanho) != nullptr) {
+        pararComandoDeMovimento();
+        return;
+    }
+
+    std::memcpy(mensagem, dados, tamanho);
+    mensagem[tamanho] = '\0';
+
+    if (std::strcmp(mensagem, "PING") == 0) {
+        ultimaMensagemValidaMs = millis();
+        cliente->text("PONG");
+        return;
+    }
+
+    if (std::strcmp(mensagem, "BRAKE") == 0) {
+        ultimaMensagemValidaMs = millis();
+        pararComandoDeMovimento();
+        return;
+    }
+
+    Movimento movimento;
+
+    if (!lerEixosDaMensagem(mensagem, movimento)) {
+        pararComandoDeMovimento();
+        return;
+    }
+
+    bool bloqueado = joystickBloqueado.load();
+    Decisao decisao = interpretarMovimento(movimento, bloqueado);
+    joystickBloqueado = bloqueado;
+
+    if (decisao.estado == COMANDO_INVALIDO) {
+        pararComandoDeMovimento();
+        return;
+    }
+
+    ultimaMensagemValidaMs = millis();
+
+    if (decisao.estado == CONTROLE_BLOQUEADO ||
+        decisao.estado == PARAR) {
+        pararComandoDeMovimento();
+        return;
+    }
+
+    ComandoMotores comandos = calcularComandoMotores(
+        decisao.intensidadeVertical,
+        decisao.intensidadeHorizontal,
+        PERCENTUAL_GIRO_NA_CURVA
+    );
+
+    SaidaMotor saidaEsquerda = prepararSaidaMotor(comandos.esquerdo);
+    SaidaMotor saidaDireita = prepararSaidaMotor(comandos.direito);
+
+    sentidoMotorEsquerdo = saidaEsquerda.sentido;
+    intensidadeMotorEsquerdo = saidaEsquerda.intensidade;
+    sentidoMotorDireito = saidaDireita.sentido;
+    intensidadeMotorDireito = saidaDireita.intensidade;
+
+    freioAtivo = false;
+}
+
+void tratarEventoWebSocket(
+    AsyncWebSocket *servidor,
+    AsyncWebSocketClient *cliente,
+    AwsEventType tipo,
+    void *arg,
+    uint8_t *dados,
+    size_t tamanho
+) {
+    (void)servidor;
+
+    const uint32_t idCliente = cliente->id();
+
+    if (tipo == WS_EVT_CONNECT) {
+        uint32_t idEsperado = SEM_CONTROLADOR;
+
+        if (idControlador.compare_exchange_strong(idEsperado, idCliente)) {
+            joystickBloqueado = true;
+            pararComandoDeMovimento();
+            ultimaMensagemValidaMs = millis();
+
+            Serial.printf("Cliente #%u recebeu o controle\n", idCliente);
+            cliente->text("CONTROL:GRANTED");
+        } else {
+            Serial.printf("Cliente #%u: controle ocupado\n", idCliente);
+            cliente->text("CONTROL:BUSY");
+            cliente->close(1013, "busy");
+        }
+
+        return;
+    }
+
+    if (tipo == WS_EVT_DISCONNECT) {
+        uint32_t idEsperado = idCliente;
+
+        if (idControlador.compare_exchange_strong(
+                idEsperado,
+                SEM_CONTROLADOR
+            )) {
+            joystickBloqueado = true;
+            pararComandoDeMovimento();
+
+            Serial.printf("Cliente #%u liberou o controle\n", idCliente);
+        }
+
+        return;
+    }
+
+    if (tipo == WS_EVT_DATA) {
+        if (idCliente != idControlador.load()) {
+            return;
+        }
+
+        AwsFrameInfo *informacao = static_cast<AwsFrameInfo *>(arg);
+
+        if (informacao == nullptr ||
+            !informacao->final ||
+            informacao->index != 0 ||
+            informacao->len != tamanho ||
+            informacao->opcode != WS_TEXT) {
+            pararComandoDeMovimento();
+            return;
+        }
+
+        analisarMensagemDeControle(cliente, dados, tamanho);
+    }
+}
+
+void setup() {
+    Serial.begin(115200);
+
+    WiFi.mode(WIFI_AP);
+
+    if (!WiFi.softAP(nomeRede, senhaRede)) {
+        Serial.println("Falha ao iniciar o ponto de acesso");
+        return;
+    }
+
+    Serial.print("Ponto de acesso ativo. IP: ");
+    Serial.println(WiFi.softAPIP());
+
+    websocket.onEvent(tratarEventoWebSocket);
+    servidorHttp.addHandler(&websocket);
+    servidorHttp.begin();
+}
+
+void loop() {
+    websocket.cleanupClients();
+
+    const uint32_t idAtual = idControlador.load();
+
+    if (idAtual != SEM_CONTROLADOR &&
+        idAtual != ENCERRANDO_CONTROLE &&
+        millis() - ultimaMensagemValidaMs.load() >= TEMPO_LIMITE_MS) {
+
+        uint32_t idEsperado = idAtual;
+
+        if (idControlador.compare_exchange_strong(
+                idEsperado,
+                ENCERRANDO_CONTROLE
+            )) {
+            pararComandoDeMovimento();
+            joystickBloqueado = true;
+
+            AsyncWebSocketClient *cliente = websocket.client(idAtual);
+
+            if (cliente != nullptr) {
+                cliente->close(1001, "timeout");
+            }
+
+            idControlador = SEM_CONTROLADOR;
+            Serial.printf("Timeout do cliente #%u; controle liberado\n", idAtual);
+        }
+    }
+
+    delay(10);
+}
