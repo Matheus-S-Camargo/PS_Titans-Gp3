@@ -6,7 +6,7 @@
 	(property "Reference" "REF**"
 		(at 0 0 0)
 		(layer "F.SilkS")
-		(uuid "cd569c51-807d-423f-9757-30d6ca3d8e73")
+		(uuid "69b4e5af-02f5-4ee7-b161-9116ac04a1ca")
 		(effects
 			(font
 				(size 0.787402 0.787402)
@@ -17,7 +17,7 @@
 	(property "Value" "ESP32-CAM"
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "5d2e7b32-6f3e-4b12-b3da-41ae3a6e2ce7")
+		(uuid "341c8302-e8c1-4175-8e63-1cb76cfc0fcf")
 		(effects
 			(font
 				(size 0.787402 0.787402)
@@ -29,7 +29,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "e799240b-99dd-4d32-83bd-75bd7f5a263b")
+		(uuid "53fd510d-66dc-4f9f-b5ed-b5b5c071853b")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -40,7 +40,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "b077b1db-8e42-4e66-8009-6c117d473bc1")
+		(uuid "99d0f9f8-5f3b-4cc1-8388-9f2ff7880847")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -57,7 +57,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "91d70faa-1e3e-4c1c-9945-5b2589398889")
+		(uuid "e0443ee6-79c3-4eaf-bed3-ed037572ae5c")
 	)
 	(fp_line
 		(start -13.97 13.97)
@@ -67,7 +67,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "8fb23740-b38e-4f39-a9ff-baee611977e1")
+		(uuid "1b699e2a-2ec3-4e93-9723-927821f04745")
 	)
 	(fp_line
 		(start 13.97 -26.035)
@@ -77,7 +77,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "216aafbb-b3c2-495a-82c2-d3f0ecf84093")
+		(uuid "9296002e-9605-481f-beb7-981310262679")
 	)
 	(fp_line
 		(start 13.97 13.97)
@@ -87,7 +87,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "ffab4c8b-3d2a-4267-a33c-9d3be36ffd51")
+		(uuid "8274e43d-ca9b-4cb1-844c-7c10fa0ea5d8")
 	)
 	(fp_circle
 		(center 0 5.08)
@@ -98,12 +98,12 @@
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "b82f8618-56f1-4354-a582-36f7fce3e304")
+		(uuid "8e3df829-6d84-4268-ab6f-b319dd5081db")
 	)
 	(fp_text user "ESP32-CAM"
 		(at 6.35 -22.86 0)
 		(layer "F.SilkS")
-		(uuid "5157675d-e175-4e8f-8f41-5fcaf61b13d4")
+		(uuid "43f54cb4-080c-47b2-8e5c-f3cf6d10324d")
 		(effects
 			(font
 				(size 1.4 1.4)
@@ -118,7 +118,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(solder_mask_margin 0.102)
-		(uuid "6636f71e-9612-4c5e-8407-1b90241861aa")
+		(uuid "711e7e17-0722-45c3-8d4a-d5aad5cb51b1")
 	)
 	(pad "P$2" thru_hole oval
 		(at -11.43 -5.08)
@@ -127,7 +127,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(solder_mask_margin 0.102)
-		(uuid "636979a1-205d-43b8-b3fd-04216abd1ca7")
+		(uuid "bfcb1c3b-b988-4452-82ce-c453aa69bff7")
 	)
 	(pad "P$3" thru_hole oval
 		(at -11.43 -2.54)
@@ -136,7 +136,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(solder_mask_margin 0.102)
-		(uuid "57b1004e-9555-47c1-ae2b-fe591e15496c")
+		(uuid "a337e05d-bcec-4210-a2f8-24b4b727917d")
 	)
 	(pad "P$4" thru_hole oval
 		(at -11.43 0)
@@ -145,7 +145,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(solder_mask_margin 0.102)
-		(uuid "cade3fa8-4f88-40d3-9fb7-ca6204a64ff7")
+		(uuid "ff66f1b5-92e4-47a7-8570-0ac16839eaf9")
 	)
 	(pad "P$5" thru_hole rect
 		(at -11.43 2.54)
@@ -154,7 +154,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(solder_mask_margin 0.102)
-		(uuid "34dc82cb-08d6-42a1-aa59-c17ad396140f")
+		(uuid "ed262023-4018-4e49-96f5-d527f6d675a4")
 	)
 	(pad "P$6" thru_hole oval
 		(at -11.43 5.08)
@@ -163,7 +163,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(solder_mask_margin 0.102)
-		(uuid "242fc2f2-2eb2-451f-bad5-4b2d6ac45729")
+		(uuid "ba156a7e-b0fd-48b4-b396-40390cdbdc8c")
 	)
 	(pad "P$7" thru_hole oval
 		(at -11.43 7.62)
@@ -172,7 +172,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(solder_mask_margin 0.102)
-		(uuid "db2d93e1-b6fc-4a36-8df6-d2ee09fc9e40")
+		(uuid "1f9433d1-6fd1-4ca7-9766-44f62bd8e51d")
 	)
 	(pad "P$8" thru_hole oval
 		(at -11.43 10.16)
@@ -181,7 +181,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(solder_mask_margin 0.102)
-		(uuid "dd49192a-5b2a-413f-93e0-5dfb9ad9bc79")
+		(uuid "551bff35-d4a3-4552-9a50-44b5653e440e")
 	)
 	(pad "P$9" thru_hole oval
 		(at 11.43 10.16)
@@ -190,7 +190,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(solder_mask_margin 0.102)
-		(uuid "9918aec4-6dfa-42f9-9217-95659d667c1d")
+		(uuid "598bac6b-2c0b-4579-90cc-3f60c844daf5")
 	)
 	(pad "P$10" thru_hole rect
 		(at 11.43 7.62)
@@ -199,7 +199,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(solder_mask_margin 0.102)
-		(uuid "be0037dd-9564-4b86-aef0-f49f6304c02c")
+		(uuid "fc12ecab-db73-4d19-9e21-c097a3e09070")
 	)
 	(pad "P$11" thru_hole oval
 		(at 11.43 5.08)
@@ -208,7 +208,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(solder_mask_margin 0.102)
-		(uuid "9b99b9eb-0514-4c2a-95bb-62299e5efa9d")
+		(uuid "238aefbc-88c8-40ed-be01-e81bf5eabfea")
 	)
 	(pad "P$12" thru_hole oval
 		(at 11.43 2.54)
@@ -217,7 +217,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(solder_mask_margin 0.102)
-		(uuid "87472461-99f9-443c-b53a-f46906c86f7f")
+		(uuid "ebb2f0f2-025a-4d86-bec6-ef60e04d317f")
 	)
 	(pad "P$13" thru_hole oval
 		(at 11.43 0)
@@ -226,7 +226,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(solder_mask_margin 0.102)
-		(uuid "2ff87280-6495-4713-9bbb-b404fcc18e9a")
+		(uuid "e2d4d44a-b0b9-47e2-8085-d3042594df0e")
 	)
 	(pad "P$14" thru_hole oval
 		(at 11.43 -2.54)
@@ -235,7 +235,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(solder_mask_margin 0.102)
-		(uuid "d5fb66c1-9f17-4a3b-a643-50b1fc06764c")
+		(uuid "a600b860-236d-4f53-a464-b298967ecc00")
 	)
 	(pad "P$15" thru_hole oval
 		(at 11.43 -5.08)
@@ -244,7 +244,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(solder_mask_margin 0.102)
-		(uuid "41745404-b966-446d-8dee-ceed8e972364")
+		(uuid "284de6c3-7b04-4d85-b09c-93cbeb57e96b")
 	)
 	(pad "P$16" thru_hole oval
 		(at 11.43 -7.62)
@@ -253,7 +253,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(solder_mask_margin 0.102)
-		(uuid "fb934a94-6ee2-479d-a4e7-83a5733933e6")
+		(uuid "36acdfc5-3d8b-4779-9b18-820a907ce2bd")
 	)
 	(embedded_fonts no)
 )
