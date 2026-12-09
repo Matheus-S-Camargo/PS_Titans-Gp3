@@ -1,0 +1,5 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "Connector_Generic") (type "KiCad") (uri "${KIPRJMOD}/Simbolos/Connector_Generic.kicad_sym") (options "") (descr ""))
+	(lib (name "MeusSimbolos") (type "KiCad") (uri "${KIPRJMOD}/Simbolos/MeusSimbolos.kicad_sym") (options "") (descr ""))
+)
