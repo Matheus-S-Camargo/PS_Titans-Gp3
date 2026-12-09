@@ -5,6 +5,8 @@
 #include <cstring>
 #include "movimento.h"
 #include "protocolo.h"
+#include "esp_camera.h"
+#include "esp_http_server.h"
 
 constexpr uint32_t TEMPO_LIMITE_MS = 300;
 constexpr uint32_t ENCERRANDO_CONTROLE = 0xFFFFFFFF;
@@ -18,15 +20,37 @@ constexpr uint8_t PINO_IN2_MOTOR1 = 14;
 constexpr uint8_t PINO_IN1_MOTOR2 = 32;
 constexpr uint8_t PINO_IN2_MOTOR2 = 33;
 
-constexpr uint8_t CANAL_IN1_MOTOR1 = 0;
-constexpr uint8_t CANAL_IN2_MOTOR1 = 1;
-constexpr uint8_t CANAL_IN1_MOTOR2 = 2;
-constexpr uint8_t CANAL_IN2_MOTOR2 = 3;
+constexpr uint8_t CANAL_IN1_MOTOR1 = 4;
+constexpr uint8_t CANAL_IN2_MOTOR1 = 5;
+constexpr uint8_t CANAL_IN1_MOTOR2 = 6;
+constexpr uint8_t CANAL_IN2_MOTOR2 = 7;
 
 constexpr uint32_t FREQUENCIA_PWM_MOTORES_HZ = 1000;
 constexpr uint8_t RESOLUCAO_PWM_MOTORES_BITS = 8;
 constexpr int PWM_MAXIMO = 255;
 
+constexpr int CAMERA_PIN_PWDN = -1;
+constexpr int CAMERA_PIN_RESET = -1;
+constexpr int CAMERA_PIN_XCLK = 21;
+constexpr int CAMERA_PIN_SIOD = 26;
+constexpr int CAMERA_PIN_SIOC = 27;
+
+constexpr int CAMERA_PIN_Y9 = 35;
+constexpr int CAMERA_PIN_Y8 = 34;
+constexpr int CAMERA_PIN_Y7 = 39;
+constexpr int CAMERA_PIN_Y6 = 36;
+constexpr int CAMERA_PIN_Y5 = 19;
+constexpr int CAMERA_PIN_Y4 = 18;
+constexpr int CAMERA_PIN_Y3 = 5;
+constexpr int CAMERA_PIN_Y2 = 4;
+
+constexpr int CAMERA_PIN_VSYNC = 25;
+constexpr int CAMERA_PIN_HREF = 23;
+constexpr int CAMERA_PIN_PCLK = 22;
+
+bool cameraInicializada = false;
+
+httpd_handle_t servidorCamera = nullptr;
 AsyncWebServer servidorHttp(80);
 AsyncWebSocket websocket("/ws");
 
@@ -264,8 +288,146 @@ void tratarEventoWebSocket(
     }
 }
 
+bool iniciarCamera() {
+    camera_config_t config = {};
+
+    config.ledc_channel = LEDC_CHANNEL_0;
+    config.ledc_timer = LEDC_TIMER_0;
+
+    config.pin_d0 = CAMERA_PIN_Y2;
+    config.pin_d1 = CAMERA_PIN_Y3;
+    config.pin_d2 = CAMERA_PIN_Y4;
+    config.pin_d3 = CAMERA_PIN_Y5;
+    config.pin_d4 = CAMERA_PIN_Y6;
+    config.pin_d5 = CAMERA_PIN_Y7;
+    config.pin_d6 = CAMERA_PIN_Y8;
+    config.pin_d7 = CAMERA_PIN_Y9;
+
+    config.pin_xclk = CAMERA_PIN_XCLK;
+    config.pin_pclk = CAMERA_PIN_PCLK;
+    config.pin_vsync = CAMERA_PIN_VSYNC;
+    config.pin_href = CAMERA_PIN_HREF;
+    config.pin_sccb_sda = CAMERA_PIN_SIOD;
+    config.pin_sccb_scl = CAMERA_PIN_SIOC;
+    config.pin_pwdn = CAMERA_PIN_PWDN;
+    config.pin_reset = CAMERA_PIN_RESET;
+
+    config.xclk_freq_hz = 20000000;
+    config.pixel_format = PIXFORMAT_JPEG;
+    config.frame_size = FRAMESIZE_QVGA;
+    config.jpeg_quality = 12;
+    config.fb_count = 1;
+    config.grab_mode = CAMERA_GRAB_WHEN_EMPTY;
+    config.fb_location = psramFound()
+        ? CAMERA_FB_IN_PSRAM
+        : CAMERA_FB_IN_DRAM;
+
+    const esp_err_t erro = esp_camera_init(&config);
+
+    if (erro != ESP_OK) {
+        Serial.printf("Falha ao iniciar camera: 0x%x\n", erro);
+        return false;
+    }
+
+    Serial.println("Camera OV2640 inicializada");
+    return true;
+}
+
+esp_err_t tratarStreamCamera(httpd_req_t *req) {
+    if (!cameraInicializada) {
+        httpd_resp_send_err(
+            req,
+            HTTPD_500_INTERNAL_SERVER_ERROR,
+            "Camera nao inicializada"
+        );
+        return ESP_FAIL;
+    }
+
+    esp_err_t erro = httpd_resp_set_type(
+        req,
+        "multipart/x-mixed-replace;boundary=frame"
+    );
+
+    if (erro != ESP_OK) {
+        return erro;
+    }
+
+    httpd_resp_set_hdr(req, "Access-Control-Allow-Origin", "*");
+
+    while (true) {
+        camera_fb_t *quadro = esp_camera_fb_get();
+
+        if (quadro == nullptr) {
+            Serial.println("Falha ao capturar quadro da camera");
+            return ESP_FAIL;
+        }
+
+        char cabecalho[96];
+        snprintf(
+            cabecalho,
+            sizeof(cabecalho),
+            "Content-Type: image/jpeg\r\nContent-Length: %u\r\n\r\n",
+            static_cast<unsigned>(quadro->len)
+        );
+
+        erro = httpd_resp_send_chunk(req, "--frame\r\n", 9);
+
+        if (erro == ESP_OK) {
+            erro = httpd_resp_send_chunk(req, cabecalho, strlen(cabecalho));
+        }
+
+        if (erro == ESP_OK) {
+            erro = httpd_resp_send_chunk(
+                req,
+                reinterpret_cast<const char *>(quadro->buf),
+                quadro->len
+            );
+        }
+
+        if (erro == ESP_OK) {
+            erro = httpd_resp_send_chunk(req, "\r\n", 2);
+        }
+
+        esp_camera_fb_return(quadro);
+
+        // Ao fechar a página, o navegador encerra a conexão e o loop termina.
+        if (erro != ESP_OK) {
+            break;
+        }
+    }
+
+    return erro;
+}
+
+void iniciarServidorDeCamera() {
+    httpd_config_t config = HTTPD_DEFAULT_CONFIG();
+    config.server_port = 81;
+
+    esp_err_t erro = httpd_start(&servidorCamera, &config);
+
+    if (erro != ESP_OK) {
+        Serial.printf("Falha ao iniciar servidor da camera: 0x%x\n", erro);
+        return;
+    }
+
+    httpd_uri_t rotaStream = {};
+    rotaStream.uri = "/stream";
+    rotaStream.method = static_cast<httpd_method_t>(::HTTP_GET);
+    rotaStream.handler = tratarStreamCamera;
+
+    erro = httpd_register_uri_handler(servidorCamera, &rotaStream);
+
+    if (erro != ESP_OK) {
+        Serial.printf("Falha ao registrar /stream: 0x%x\n", erro);
+        return;
+    }
+
+    Serial.println("Stream da camera disponivel na porta 81: /stream");
+}
+
 void setup() {
     Serial.begin(115200);
+    cameraInicializada = iniciarCamera();
     pinMode(PINO_LED_WIFI, OUTPUT);
     digitalWrite(PINO_LED_WIFI, HIGH);
     configurarPinoPwmMotor(PINO_IN1_MOTOR1, CANAL_IN1_MOTOR1);
@@ -287,6 +449,9 @@ void setup() {
     websocket.onEvent(tratarEventoWebSocket);
     servidorHttp.addHandler(&websocket);
     servidorHttp.begin();
+    if (cameraInicializada) {
+    iniciarServidorDeCamera();
+    }
 }
 
 void loop() {
