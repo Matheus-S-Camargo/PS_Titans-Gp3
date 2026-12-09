@@ -2397,6 +2397,208 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "MeusSimbolos:L298N_PERFBOARD"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 2.54 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "L298N_PERFBOARD"
+				(at 2.54 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Library:L298N_PERFBOARD"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Interface de conexão da ponte H externa à placa perfurada."
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "L298N_PERFBOARD_0_1"
+				(rectangle
+					(start -2.54 0)
+					(end 7.62 -21.59)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "L298N_PERFBOARD_1_1"
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 2.54)
+					(name "+12V"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -7.62 0)
+					(length 2.54)
+					(name "+5V"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -11.43 0)
+					(length 2.54)
+					(name "IN1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -13.97 0)
+					(length 2.54)
+					(name "IN2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -16.51 0)
+					(length 2.54)
+					(name "IN3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -19.05 0)
+					(length 2.54)
+					(name "IN4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Motor:Motor_DC"
 			(pin_names
 				(offset 0)
@@ -3150,7 +3352,7 @@
 	)
 	(rectangle
 		(start 107.95 77.47)
-		(end 229.87 152.4)
+		(end 223.52 152.4)
 		(stroke
 			(width 0)
 			(type default)
@@ -3195,6 +3397,18 @@
 			(type none)
 		)
 		(uuid "84b0b739-706b-4a1e-970b-0611a43835ea")
+	)
+	(rectangle
+		(start 226.06 77.47)
+		(end 281.94 152.4)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "d53de0be-e3df-49cd-aa90-67372e7bf325")
 	)
 	(rectangle
 		(start 107.95 35.56)
@@ -3251,6 +3465,17 @@
 			(justify left)
 		)
 		(uuid "5ad0db79-53a3-4d5f-be19-4ad2a7175a48")
+	)
+	(text "Interface de conexão da ponte H - Placa perfurada"
+		(exclude_from_sim no)
+		(at 226.06 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "756d6a37-86ad-4b1e-841e-98a8ed621233")
 	)
 	(text "Esquemático Geral do Processo Seletivo da Titans"
 		(exclude_from_sim no)
@@ -3330,7 +3555,7 @@
 		(uuid "12a2b661-1d60-412a-841d-4dd6ad5d80e7")
 	)
 	(no_connect
-		(at 163.83 123.19)
+		(at 161.29 123.19)
 		(uuid "19cedfeb-e28e-43d9-8aa9-a0a80146ed31")
 	)
 	(no_connect
@@ -3378,7 +3603,7 @@
 		(uuid "50a92d69-0f87-4f06-a6e4-37b5d7117e4b")
 	)
 	(no_connect
-		(at 182.88 123.19)
+		(at 180.34 123.19)
 		(uuid "51f45aae-675a-4f49-ba5c-f14931fe32e5")
 	)
 	(no_connect
@@ -3445,7 +3670,7 @@
 	)
 	(wire
 		(pts
-			(xy 149.86 100.33) (xy 140.97 100.33)
+			(xy 147.32 100.33) (xy 138.43 100.33)
 		)
 		(stroke
 			(width 0)
@@ -3455,7 +3680,7 @@
 	)
 	(wire
 		(pts
-			(xy 149.86 104.14) (xy 149.86 100.33)
+			(xy 147.32 104.14) (xy 147.32 100.33)
 		)
 		(stroke
 			(width 0)
@@ -3465,7 +3690,17 @@
 	)
 	(wire
 		(pts
-			(xy 149.86 113.03) (xy 140.97 113.03)
+			(xy 241.3 119.38) (xy 246.38 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "11ba1019-463e-495e-8e7a-b6e77f3f7c90")
+	)
+	(wire
+		(pts
+			(xy 147.32 113.03) (xy 138.43 113.03)
 		)
 		(stroke
 			(width 0)
@@ -3486,6 +3721,16 @@
 	)
 	(wire
 		(pts
+			(xy 241.3 107.95) (xy 246.38 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2ba2a2e1-8a1d-40e2-98cb-470e0b6125b7")
+	)
+	(wire
+		(pts
 			(xy 133.35 60.96) (xy 133.35 59.69)
 		)
 		(stroke
@@ -3493,6 +3738,16 @@
 			(type default)
 		)
 		(uuid "33435c06-7a82-43b4-aaf4-020847bd035f")
+	)
+	(wire
+		(pts
+			(xy 241.3 105.41) (xy 246.38 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3556efd4-0eaf-4ebf-a6b7-4ccdf74779b1")
 	)
 	(wire
 		(pts
@@ -3548,6 +3803,16 @@
 	)
 	(wire
 		(pts
+			(xy 241.3 116.84) (xy 246.38 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6ddec51e-9b41-4dea-bf2b-f0d4f29f762e")
+	)
+	(wire
+		(pts
 			(xy 198.12 50.8) (xy 200.66 50.8)
 		)
 		(stroke
@@ -3558,7 +3823,7 @@
 	)
 	(wire
 		(pts
-			(xy 149.86 109.22) (xy 149.86 113.03)
+			(xy 147.32 109.22) (xy 147.32 113.03)
 		)
 		(stroke
 			(width 0)
@@ -3590,7 +3855,17 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 104.14) (xy 187.96 99.06)
+			(xy 241.3 102.87) (xy 246.38 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e74b342-0526-4601-8b44-96e51d4f4dcd")
+	)
+	(wire
+		(pts
+			(xy 185.42 104.14) (xy 185.42 99.06)
 		)
 		(stroke
 			(width 0)
@@ -3621,7 +3896,7 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 109.22) (xy 187.96 111.76)
+			(xy 185.42 109.22) (xy 185.42 111.76)
 		)
 		(stroke
 			(width 0)
@@ -3631,7 +3906,17 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 99.06) (xy 195.58 99.06)
+			(xy 241.3 114.3) (xy 246.38 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "be777e1c-e44c-4cc8-b13f-d0391d5c9558")
+	)
+	(wire
+		(pts
+			(xy 185.42 99.06) (xy 193.04 99.06)
 		)
 		(stroke
 			(width 0)
@@ -3652,7 +3937,7 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 111.76) (xy 195.58 111.76)
+			(xy 185.42 111.76) (xy 193.04 111.76)
 		)
 		(stroke
 			(width 0)
@@ -3669,6 +3954,16 @@
 			(type default)
 		)
 		(uuid "d3887e8e-d4da-4c77-b499-1c6facbcafe8")
+	)
+	(wire
+		(pts
+			(xy 241.3 111.76) (xy 246.38 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "da48512c-6c91-4915-a056-ab47f2fbabc0")
 	)
 	(wire
 		(pts
@@ -3689,6 +3984,26 @@
 			(justify left bottom)
 		)
 		(uuid "0a0a3b22-1280-4669-9251-3cccf43dd30b")
+	)
+	(label "GND"
+		(at 241.3 105.41 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2a8c2b64-d731-4e1c-8c01-26aa0f339df4")
+	)
+	(label "+5V"
+		(at 241.3 107.95 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2b1fb880-0fbd-4e08-9a69-57dbdc3f96d9")
 	)
 	(label "GND"
 		(at 81.28 64.77 0)
@@ -3740,6 +4055,26 @@
 		)
 		(uuid "37ffe471-e176-4778-8562-e167ac6c3b55")
 	)
+	(label "Esp8_Ponteh8"
+		(at 241.3 119.38 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3ddae4b2-3d3f-4bfd-9145-fa8b9be766dd")
+	)
+	(label "+5V"
+		(at 241.3 102.87 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "40c109a5-4a17-45be-8178-8ccaa043f05e")
+	)
 	(label "Esp15_Ponteh5"
 		(at 54.61 85.09 180)
 		(effects
@@ -3751,7 +4086,7 @@
 		(uuid "41635b55-a4e9-4786-b1f9-bba9acd3ed1a")
 	)
 	(label "Esp15_Ponteh5"
-		(at 167.64 123.19 270)
+		(at 165.1 123.19 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3831,7 +4166,7 @@
 		(uuid "750069ac-86e3-485e-9e24-7c01847fe4a4")
 	)
 	(label "GND"
-		(at 157.48 123.19 270)
+		(at 154.94 123.19 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3871,7 +4206,7 @@
 		(uuid "a4fa039a-df42-4293-93eb-6d08a53e6720")
 	)
 	(label "Esp8_Ponteh8"
-		(at 179.07 123.19 270)
+		(at 176.53 123.19 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3901,7 +4236,7 @@
 		(uuid "b054e55e-d27d-433c-9df0-51c54c3d1654")
 	)
 	(label "Esp7_Ponteh7"
-		(at 175.26 123.19 270)
+		(at 172.72 123.19 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3911,7 +4246,7 @@
 		(uuid "b98fa03c-c315-42f5-86ab-684fda7832c6")
 	)
 	(label "Esp12_Ponteh6"
-		(at 171.45 123.19 270)
+		(at 168.91 123.19 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3919,6 +4254,16 @@
 			(justify right bottom)
 		)
 		(uuid "c204d3d7-61dd-43e4-b1fb-a2ff2a9b56b9")
+	)
+	(label "Esp15_Ponteh5"
+		(at 241.3 111.76 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "cd35033b-ff9e-4f8f-ae2e-ffddb696696a")
 	)
 	(label "GND"
 		(at 41.91 149.86 0)
@@ -3930,6 +4275,16 @@
 		)
 		(uuid "d6f6bd7a-5794-4a98-8f60-5c2fe4ebc5fd")
 	)
+	(label "Esp12_Ponteh6"
+		(at 241.3 114.3 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d72411cd-d0f1-410c-bdac-20ef03efdb62")
+	)
 	(label "GND"
 		(at 81.28 77.47 0)
 		(effects
@@ -3939,6 +4294,16 @@
 			(justify left bottom)
 		)
 		(uuid "d7876265-fdb7-4926-9bb4-b5184ebb8699")
+	)
+	(label "Esp7_Ponteh7"
+		(at 241.3 116.84 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d846e724-be78-4597-bba0-aa2f47144d87")
 	)
 	(label "GND"
 		(at 201.93 55.88 180)
@@ -3961,7 +4326,7 @@
 		(uuid "fdbce951-1b86-4f22-8449-3983280cd3b4")
 	)
 	(label "+5V"
-		(at 160.02 123.19 270)
+		(at 157.48 123.19 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3972,18 +4337,18 @@
 	)
 	(symbol
 		(lib_id "Motor:Motor_DC")
-		(at 140.97 105.41 0)
+		(at 138.43 105.41 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
+		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3e65aa38-30aa-4b3a-bb1b-e4d2cb581780")
 		(property "Reference" "M1"
-			(at 135.89 106.6799 0)
+			(at 133.35 106.6799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3994,7 +4359,7 @@
 			)
 		)
 		(property "Value" "Motor_DC_Esquerdo_3-6V"
-			(at 135.89 109.2199 0)
+			(at 133.35 109.2199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4005,7 +4370,7 @@
 			)
 		)
 		(property "Footprint" "Library:MOTOR_DC_WIRE"
-			(at 140.97 107.696 0)
+			(at 138.43 107.696 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4016,7 +4381,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 140.97 107.696 0)
+			(at 138.43 107.696 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4027,7 +4392,7 @@
 			)
 		)
 		(property "Description" "DC Motor"
-			(at 140.97 105.41 0)
+			(at 138.43 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4084,7 +4449,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:CONV_MC00100"
+		(property "Footprint" "Library:LM2596_PERFBOARD"
 			(at 217.17 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -4232,7 +4597,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:titans_esp32"
+		(property "Footprint" "Library:ESP32_WROVER_PERFBOARD"
 			(at 69.85 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -4389,6 +4754,103 @@
 			(project "EsquematicoGeral"
 				(path "/8e9bee4f-d06f-4e70-a58f-f3281cafd614"
 					(reference "U1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "MeusSimbolos:L298N_PERFBOARD")
+		(at 251.46 100.33 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "56fc0283-f139-4f6b-b67c-56a070a8e21e")
+		(property "Reference" "J1"
+			(at 260.35 109.8549 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "L298N_PERFBOARD"
+			(at 260.35 112.3949 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Library:L298N_PERFBOARD"
+			(at 251.46 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Interface de conexão da ponte H externa à placa perfurada."
+			(at 251.46 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "6"
+			(uuid "6aeb8f65-ff72-43d4-9d21-526de429440c")
+		)
+		(pin "8"
+			(uuid "d98d3cd8-9457-481f-b304-dd0ce6e6a479")
+		)
+		(pin "7"
+			(uuid "8dfc6b18-6f2d-4a00-86c3-f782186c8b36")
+		)
+		(pin "1"
+			(uuid "6c5af643-a55d-4317-9764-e50df9a1be43")
+		)
+		(pin "3"
+			(uuid "6a7e456c-3372-4d27-9c2b-bd48154857eb")
+		)
+		(pin "2"
+			(uuid "3c95e6d3-8e03-458c-bfbf-87c073ebaca4")
+		)
+		(pin "5"
+			(uuid "744dd18b-3e8c-45a6-bc84-27ad399deb69")
+		)
+		(instances
+			(project "EsquematicoGeral"
+				(path "/8e9bee4f-d06f-4e70-a58f-f3281cafd614"
+					(reference "J1")
 					(unit 1)
 				)
 			)
@@ -4591,7 +5053,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Library:BAT_18650_WIRE"
+		(property "Footprint" "Library:BAT_18650_PERFBOARD"
 			(at 133.35 51.816 90)
 			(hide yes)
 			(show_name no)
@@ -4876,7 +5338,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Library:SW_KCD1-102A"
+		(property "Footprint" "Library:SW_KCD1-102A_PERFBOARD"
 			(at 137.16 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -4961,7 +5423,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D10.0mm"
+		(property "Footprint" "LED_THT:LED_D5.0mm"
 			(at 41.91 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -5022,18 +5484,18 @@
 	)
 	(symbol
 		(lib_id "Motor:Motor_DC")
-		(at 195.58 104.14 0)
+		(at 193.04 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
+		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d6f29187-42e5-4242-8e6a-c559b917b308")
 		(property "Reference" "M2"
-			(at 200.66 105.4099 0)
+			(at 198.12 105.4099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5044,7 +5506,7 @@
 			)
 		)
 		(property "Value" "Motor_DC_Direito_3-6V"
-			(at 200.66 107.9499 0)
+			(at 198.12 107.9499 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5055,7 +5517,7 @@
 			)
 		)
 		(property "Footprint" "Library:MOTOR_DC_WIRE"
-			(at 195.58 106.426 0)
+			(at 193.04 106.426 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5066,7 +5528,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 195.58 106.426 0)
+			(at 193.04 106.426 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5077,7 +5539,7 @@
 			)
 		)
 		(property "Description" "DC Motor"
-			(at 195.58 104.14 0)
+			(at 193.04 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5104,18 +5566,18 @@
 	)
 	(symbol
 		(lib_id "Driver_Motor:L298N_HW095")
-		(at 165.1 93.98 0)
+		(at 162.56 93.98 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
+		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ee847f88-a24c-45d9-9c47-f45bbe42dc52")
 		(property "Reference" "L298N1"
-			(at 168.91 93.98 0)
+			(at 166.37 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5125,7 +5587,7 @@
 			)
 		)
 		(property "Value" ""
-			(at 165.1 93.98 0)
+			(at 162.56 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5135,7 +5597,7 @@
 			)
 		)
 		(property "Footprint" "Library:L298N_HW095"
-			(at 165.1 93.98 0)
+			(at 162.56 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5146,7 +5608,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 165.1 93.98 0)
+			(at 162.56 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5157,7 +5619,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 165.1 93.98 0)
+			(at 162.56 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5295,7 +5757,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 154.94 123.19 0)
+		(at 152.4 123.19 0)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -5306,7 +5768,7 @@
 		(dnp no)
 		(uuid "f62c481f-4f70-4565-8fe5-9d2c557fb3d7")
 		(property "Reference" "#PWR02"
-			(at 154.94 119.38 0)
+			(at 152.4 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5317,7 +5779,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 154.94 128.27 0)
+			(at 152.4 128.27 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5327,7 +5789,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 154.94 123.19 0)
+			(at 152.4 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5338,7 +5800,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 154.94 123.19 0)
+			(at 152.4 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5349,7 +5811,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 154.94 123.19 0)
+			(at 152.4 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
