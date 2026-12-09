@@ -13,6 +13,20 @@ const char *nomeRede = "Grupo3_Balloone";
 const char *senhaRede = "12345678";
 constexpr uint8_t PINO_LED_WIFI = 15;
 constexpr uint32_t INTERVALO_PISCA_LED_WIFI_MS = 500;
+constexpr uint8_t PINO_IN1_MOTOR1 = 13;
+constexpr uint8_t PINO_IN2_MOTOR1 = 14;
+constexpr uint8_t PINO_IN1_MOTOR2 = 32;
+constexpr uint8_t PINO_IN2_MOTOR2 = 33;
+
+constexpr uint8_t CANAL_IN1_MOTOR1 = 0;
+constexpr uint8_t CANAL_IN2_MOTOR1 = 1;
+constexpr uint8_t CANAL_IN1_MOTOR2 = 2;
+constexpr uint8_t CANAL_IN2_MOTOR2 = 3;
+
+constexpr uint32_t FREQUENCIA_PWM_MOTORES_HZ = 1000;
+constexpr uint8_t RESOLUCAO_PWM_MOTORES_BITS = 8;
+constexpr int PWM_MAXIMO = 255;
+
 AsyncWebServer servidorHttp(80);
 AsyncWebSocket websocket("/ws");
 
@@ -49,6 +63,60 @@ void atualizarLedWifi() {
         estadoLedWifiAceso = !estadoLedWifiAceso;
         digitalWrite(PINO_LED_WIFI, estadoLedWifiAceso ? LOW : HIGH);
     }
+}
+
+void configurarPinoPwmMotor(uint8_t pino, uint8_t canal) {
+    ledcSetup(canal, FREQUENCIA_PWM_MOTORES_HZ, RESOLUCAO_PWM_MOTORES_BITS);
+    ledcAttachPin(pino, canal);
+    ledcWrite(canal, 0);
+}
+
+void aplicarSaidaMotor(
+    uint8_t canalA,
+    uint8_t canalB,
+    int sentido,
+    int intensidade,
+    bool freio
+) {
+    if (freio || sentido == SEM_ACIONAMENTO || intensidade <= 0) {
+        ledcWrite(canalA, 0);
+        ledcWrite(canalB, 0);
+        return;
+    }
+
+    intensidade = constrain(intensidade, 0, 100);
+    const int duty = map(intensidade, 0, 100, 0, PWM_MAXIMO);
+
+    if (sentido == FRENTE) {
+        ledcWrite(canalA, duty);
+        ledcWrite(canalB, 0);
+    } else if (sentido == RE) {
+        ledcWrite(canalA, 0);
+        ledcWrite(canalB, duty);
+    } else {
+        ledcWrite(canalA, 0);
+        ledcWrite(canalB, 0);
+    }
+}
+
+void atualizarSaidasMotores() {
+    const bool freio = freioAtivo.load();
+
+    aplicarSaidaMotor(
+        CANAL_IN1_MOTOR1,
+        CANAL_IN2_MOTOR1,
+        sentidoMotorEsquerdo.load(),
+        intensidadeMotorEsquerdo.load(),
+        freio
+    );
+
+    aplicarSaidaMotor(
+        CANAL_IN1_MOTOR2,
+        CANAL_IN2_MOTOR2,
+        sentidoMotorDireito.load(),
+        intensidadeMotorDireito.load(),
+        freio
+    );
 }
 
 void pararComandoDeMovimento() {
@@ -200,6 +268,10 @@ void setup() {
     Serial.begin(115200);
     pinMode(PINO_LED_WIFI, OUTPUT);
     digitalWrite(PINO_LED_WIFI, HIGH);
+    configurarPinoPwmMotor(PINO_IN1_MOTOR1, CANAL_IN1_MOTOR1);
+    configurarPinoPwmMotor(PINO_IN2_MOTOR1, CANAL_IN2_MOTOR1);
+    configurarPinoPwmMotor(PINO_IN1_MOTOR2, CANAL_IN1_MOTOR2);
+    configurarPinoPwmMotor(PINO_IN2_MOTOR2, CANAL_IN2_MOTOR2);
     WiFi.mode(WIFI_AP);
 
     if (!WiFi.softAP(nomeRede, senhaRede)) {
@@ -220,7 +292,7 @@ void setup() {
 void loop() {
     atualizarLedWifi();
     websocket.cleanupClients();
-
+    atualizarSaidasMotores();
     const uint32_t idAtual = idControlador.load();
 
     if (idAtual != SEM_CONTROLADOR &&
