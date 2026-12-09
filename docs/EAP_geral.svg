@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2840" height="1580" viewBox="0 0 2840 1580" role="img" aria-labelledby="title desc">
+<title id="title">EAP Geral do Projeto Balloone</title>
+<desc id="desc">Estrutura analítica geral do projeto Balloone, integrando mecânica, eletrônica, software, integração e validação do sistema, gestão e entrega.</desc>
+<defs><style>
+.bg{fill:#f5f7fb}.title{font:600 40px Arial,sans-serif;fill:#172b4d}.subtitle{font:400 19px Arial,sans-serif;fill:#52627a}
+.root{fill:#193453}.rootText{font:600 27px Arial,sans-serif;fill:#fff}.trunk{stroke:#8799b2;stroke-width:4;fill:none}.branch{stroke:#8799b2;stroke-width:3;fill:none}
+.head{stroke:#d4ddeb;stroke-width:2;rx:18}.headText{font:600 21px Arial,sans-serif;fill:#18304f}.headId{font:600 16px Arial,sans-serif;fill:#52627a}
+.leaf{fill:#fff;stroke:#cbd5e1;stroke-width:1.5;rx:12}.leafText{font:500 16px Arial,sans-serif;fill:#24364f}.leafId{font:600 14px Arial,sans-serif;fill:#52627a}
+.note{font:400 16px Arial,sans-serif;fill:#40516b}.foot{font:400 14px Arial,sans-serif;fill:#607089}
+</style></defs>
+<rect class="bg" width="2840" height="1580"/>
+<text class="title" x="1420" y="52" text-anchor="middle">Estrutura Analítica do Projeto - Balloone</text>
+<text class="subtitle" x="1420" y="84" text-anchor="middle">Robô de competição Titans • EAP integrada de entregáveis</text>
+<rect class="root" x="920" y="115" width="1000" height="82" rx="18"/>
+<text class="rootText" x="1420" y="166" text-anchor="middle">1. Projeto do robô Balloone</text>
+<path class="trunk" d="M1420 197 V242 M340 242 H2500"/>
+<path class="trunk" d="M340 242 V278 M880 242 V278 M1420 242 V278 M1960 242 V278 M2500 242 V278"/>
+
+<rect class="head" x="70" y="278" width="540" height="100" fill="#dceaf8"/><text class="headId" x="340" y="308" text-anchor="middle">1.1</text><text class="headText" x="340" y="345" text-anchor="middle">Sistema mecânico</text>
+<rect class="head" x="610" y="278" width="540" height="100" fill="#dcefe8"/><text class="headId" x="880" y="308" text-anchor="middle">1.2</text><text class="headText" x="880" y="345" text-anchor="middle">Sistema eletrônico</text>
+<rect class="head" x="1150" y="278" width="540" height="100" fill="#fff0cc"/><text class="headId" x="1420" y="308" text-anchor="middle">1.3</text><text class="headText" x="1420" y="345" text-anchor="middle">Software de controle e vídeo</text>
+<rect class="head" x="1690" y="278" width="540" height="100" fill="#e9e1f5"/><text class="headId" x="1960" y="308" text-anchor="middle">1.4</text><text class="headText" x="1960" y="345" text-anchor="middle">Integração e validação do sistema</text>
+<rect class="head" x="2230" y="278" width="540" height="100" fill="#fbe4dc"/><text class="headId" x="2500" y="308" text-anchor="middle">1.5</text><text class="headText" x="2500" y="345" text-anchor="middle">Gestão e entrega do projeto</text>
+
+<path class="branch" d="M340 378 V405 M100 405 H580 M100 405 V428 M100 560 V578 M100 710 V728 M100 860 V878 M100 1010 V1028 M100 1160 V1178"/>
+<path class="branch" d="M880 378 V405 M640 405 H1120 M640 405 V428 M640 560 V578 M640 710 V728 M640 860 V878 M640 1010 V1028 M640 1160 V1178"/>
+<path class="branch" d="M1420 378 V405 M1180 405 H1660 M1180 405 V428 M1180 560 V578 M1180 710 V728 M1180 860 V878 M1180 1010 V1028"/>
+<path class="branch" d="M1960 378 V405 M1720 405 H2200 M1720 405 V428 M1720 560 V578 M1720 710 V728 M1720 860 V878 M1720 1010 V1028"/>
+<path class="branch" d="M2500 378 V405 M2260 405 H2740 M2260 405 V428 M2260 560 V578 M2260 710 V728 M2260 860 V878"/>
+
+<!-- Sistema mecanico -->
+<g><rect class="leaf" x="100" y="428" width="480" height="132"/><text class="leafId" x="120" y="454">1.1.1</text><text class="leafText" x="120" y="485"><tspan x="120">Chassi e locomoção: comprimento do chassi</tspan><tspan x="120" dy="23">até 23 cm e largura total até 20 cm</tspan></text></g>
+<g><rect class="leaf" x="100" y="578" width="480" height="132"/><text class="leafId" x="120" y="604">1.1.2</text><text class="leafText" x="120" y="635"><tspan x="120">Mecanismo frontal para estourar balões</tspan><tspan x="120" dy="23">com projeção horizontal máxima de 25 cm</tspan></text></g>
+<g><rect class="leaf" x="100" y="728" width="480" height="132"/><text class="leafId" x="120" y="754">1.1.3</text><text class="leafText" x="120" y="785"><tspan x="120">Suporte do balão próprio: centro aprox. 11 cm</tspan><tspan x="120" dy="23">acima da ponta e balão totalmente exposto</tspan></text></g>
+<g><rect class="leaf" x="100" y="878" width="480" height="132"/><text class="leafId" x="120" y="904">1.1.4</text><text class="leafText" x="120" y="935"><tspan x="120">Acomodação da eletrônica, baterias, chave</tspan><tspan x="120" dy="23">e câmera voltada para a frente</tspan></text></g>
+<g><rect class="leaf" x="100" y="1028" width="480" height="132"/><text class="leafId" x="120" y="1054">1.1.5</text><text class="leafText" x="120" y="1085"><tspan x="120">Conjunto fabricado e montado: estabilidade,</tspan><tspan x="120" dy="23">resistência a impactos e manutenção modular</tspan></text></g>
+<g><rect class="leaf" x="100" y="1178" width="480" height="132"/><text class="leafId" x="120" y="1204">1.1.6</text><text class="leafText" x="120" y="1235"><tspan x="120">Desenhos, dimensões e documentação</tspan><tspan x="120" dy="23">técnica mecânica</tspan></text></g>
+
+<!-- Sistema eletronico -->
+<g><rect class="leaf" x="640" y="428" width="480" height="132"/><text class="leafId" x="660" y="454">1.2.1</text><text class="leafText" x="660" y="485"><tspan x="660">Alimentação: baterias, suporte, chave,</tspan><tspan x="660" dy="23">regulação e distribuição de energia</tspan></text></g>
+<g><rect class="leaf" x="640" y="578" width="480" height="132"/><text class="leafId" x="660" y="604">1.2.2</text><text class="leafText" x="660" y="635"><tspan x="660">Controle: ESP32-WROVER-DEV e interface</tspan><tspan x="660" dy="23">elétrica com periféricos</tspan></text></g>
+<g><rect class="leaf" x="640" y="728" width="480" height="132"/><text class="leafId" x="660" y="754">1.2.3</text><text class="leafText" x="660" y="785"><tspan x="660">Acionamento: L298N e conexões dos motores</tspan><tspan x="660" dy="23">conforme pinagem acordada</tspan></text></g>
+<g><rect class="leaf" x="640" y="878" width="480" height="132"/><text class="leafId" x="660" y="904">1.2.4</text><text class="leafText" x="660" y="935"><tspan x="660">Sinalização de alimentação e Wi-Fi</tspan><tspan x="660" dy="23">conforme os estados definidos pela equipe</tspan></text></g>
+<g><rect class="leaf" x="640" y="1028" width="480" height="132"/><text class="leafId" x="660" y="1054">1.2.5</text><text class="leafText" x="660" y="1085"><tspan x="660">PCB montada, cabos, conectores e</tspan><tspan x="660" dy="23">interligações elétricas</tspan></text></g>
+<g><rect class="leaf" x="640" y="1178" width="480" height="132"/><text class="leafId" x="660" y="1204">1.2.6</text><text class="leafText" x="660" y="1235"><tspan x="660">Esquemático, mapa de pinos, BOM, arquivos</tspan><tspan x="660" dy="23">de fabricação e registros de testes elétricos</tspan></text></g>
+
+<!-- Software -->
+<g><rect class="leaf" x="1180" y="428" width="480" height="132"/><text class="leafId" x="1200" y="454">1.3.1</text><text class="leafText" x="1200" y="485"><tspan x="1200">Firmware: Wi-Fi, LED, WebSocket, JSON,</tspan><tspan x="1200" dy="23">movimento, segurança e timeout</tspan></text></g>
+<g><rect class="leaf" x="1180" y="578" width="480" height="132"/><text class="leafId" x="1200" y="604">1.3.2</text><text class="leafText" x="1200" y="635"><tspan x="1200">API local e ponte WebSocket entre interface</tspan><tspan x="1200" dy="23">e ESP32</tspan></text></g>
+<g><rect class="leaf" x="1180" y="728" width="480" height="132"/><text class="leafId" x="1200" y="754">1.3.3</text><text class="leafText" x="1200" y="785"><tspan x="1200">Interface web: controles, configurações,</tspan><tspan x="1200" dy="23">estados e envio de comandos</tspan></text></g>
+<g><rect class="leaf" x="1180" y="878" width="480" height="132"/><text class="leafId" x="1200" y="904">1.3.4</text><text class="leafText" x="1200" y="935"><tspan x="1200">OV2640, stream MJPEG e exibição do vídeo</tspan><tspan x="1200" dy="23">na interface</tspan></text></g>
+<g><rect class="leaf" x="1180" y="1028" width="480" height="132"/><text class="leafId" x="1200" y="1054">1.3.5</text><text class="leafText" x="1200" y="1085"><tspan x="1200">Testes, contratos de comunicação, instruções</tspan><tspan x="1200" dy="23">de compilação e pacote de software</tspan></text></g>
+
+<!-- Integracao e validacao -->
+<g><rect class="leaf" x="1720" y="428" width="480" height="132"/><text class="leafId" x="1740" y="454">1.4.1</text><text class="leafText" x="1740" y="485"><tspan x="1740">Montagem e integração física de mecânica</tspan><tspan x="1740" dy="23">e eletrônica</tspan></text></g>
+<g><rect class="leaf" x="1720" y="578" width="480" height="132"/><text class="leafId" x="1740" y="604">1.4.2</text><text class="leafText" x="1740" y="635"><tspan x="1740">Integração dos sinais elétricos com firmware</tspan><tspan x="1740" dy="23">e controle dos motores</tspan></text></g>
+<g><rect class="leaf" x="1720" y="728" width="480" height="132"/><text class="leafId" x="1740" y="754">1.4.3</text><text class="leafText" x="1740" y="785"><tspan x="1740">Integração interface, API e ESP32</tspan><tspan x="1740" dy="23">com o JSON acordado</tspan></text></g>
+<g><rect class="leaf" x="1720" y="878" width="480" height="132"/><text class="leafId" x="1740" y="904">1.4.4</text><text class="leafText" x="1740" y="935"><tspan x="1740">Integração da câmera, stream e interface</tspan><tspan x="1740" dy="23">pela rede do robô</tspan></text></g>
+<g><rect class="leaf" x="1720" y="1028" width="480" height="132"/><text class="leafId" x="1740" y="1054">1.4.5</text><text class="leafText" x="1740" y="1085"><tspan x="1740">Validação do sistema: segurança, locomoção,</tspan><tspan x="1740" dy="23">ataque, vídeo e operação de competição</tspan></text></g>
+
+<!-- Gestao e entrega -->
+<g><rect class="leaf" x="2260" y="428" width="480" height="132"/><text class="leafId" x="2280" y="454">1.5.1</text><text class="leafText" x="2280" y="485"><tspan x="2280">Requisitos, interfaces entre áreas e</tspan><tspan x="2280" dy="23">decisões integradas do projeto</tspan></text></g>
+<g><rect class="leaf" x="2260" y="578" width="480" height="132"/><text class="leafId" x="2280" y="604">1.5.2</text><text class="leafText" x="2280" y="635"><tspan x="2280">Planejamento, acompanhamento e tratamento</tspan><tspan x="2280" dy="23">de pendências e riscos</tspan></text></g>
+<g><rect class="leaf" x="2260" y="728" width="480" height="132"/><text class="leafId" x="2280" y="754">1.5.3</text><text class="leafText" x="2280" y="785"><tspan x="2280">Documentação consolidada e relatório</tspan><tspan x="2280" dy="23">final do projeto</tspan></text></g>
+<g><rect class="leaf" x="2260" y="878" width="480" height="132"/><text class="leafId" x="2280" y="904">1.5.4</text><text class="leafText" x="2280" y="935"><tspan x="2280">Robô integrado, demonstrado e entregue</tspan><tspan x="2280" dy="23">para a competição</tspan></text></g>
+
+<text class="note" x="1420" y="1410" text-anchor="middle">Ponto a confirmar: relação entre chassi com comprimento máximo de 23 cm e mecanismo frontal com projeção máxima de 25 cm.</text>
+<text class="foot" x="1420" y="1440" text-anchor="middle">A EAP representa o escopo integrado. Critérios de aceite, responsáveis, prazos e dependências devem ser detalhados no dicionário e no cronograma.</text>
+</svg>
