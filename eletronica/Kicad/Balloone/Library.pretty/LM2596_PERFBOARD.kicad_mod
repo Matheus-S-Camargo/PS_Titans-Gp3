@@ -1,0 +1,339 @@
+(footprint "LM2596_PERFBOARD"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Módulo conversor DC-DC LM2596 Step-Down, dimensões de 43 × 21 mm, adaptado à placa perfurada com grade de 2,54 mm.")
+	(tags "LM2596 MC00100 BUCK DC-DC STEP-DOWN THT PERFBOARD 2.54mm")
+	(property "Reference" "REF**"
+		(at 0 -12.5 0)
+		(layer "F.SilkS")
+		(uuid "04479b28-9015-477f-8421-4494721db1dd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "LM2596_PERFBOARD"
+		(at 0 12.5 0)
+		(layer "F.Fab")
+		(uuid "729b5e5c-100f-4b2b-9379-930ecb4c0347")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2c9f57b2-4e0b-4f3b-9e25-2f7915b24120")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" " Conversor DC-DC LM2596 adaptado à placa perfurada."
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1b97eb01-e30f-4d99-96c1-1ee6766bfdc2")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "MANUFACTURER" "YKS"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "21cc7dd7-f3a4-4416-be7a-c78037e5fcfb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "MAXIMUM_PACKAGE_HEIGHT" "14.00mm"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "77c5cf2b-bde2-433e-a1f5-ac2f42b43b66")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "MPN" "MC00100"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a0f55efc-c86a-4bc0-9eea-168cf6872753")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "SOURCE_URL" "https://www.snapeda.com/parts/MC00100/YKS/view-part/"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6242cecf-026e-4c06-9090-babbcb50a711")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "STANDARD" "Manufacturer Recommendations"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "bf0a7871-e349-4841-95a4-d54e4d03f297")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(sheetname "/")
+	(sheetfile "EsquematicoGeral.kicad_sch")
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -21.59 -10.541)
+		(end 21.59 -10.541)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "e1620f61-9373-4c37-9138-a510aa1821a5")
+	)
+	(fp_line
+		(start -21.59 10.541)
+		(end -21.59 -10.541)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "e2be35a6-2aee-4187-95fd-12e9a6f051c8")
+	)
+	(fp_line
+		(start 21.59 -10.541)
+		(end 21.59 10.541)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "01398656-0c32-4204-a137-bbb70f46d17d")
+	)
+	(fp_line
+		(start 21.59 10.541)
+		(end -21.59 10.541)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c26b6904-1aef-4800-ae8d-b61d5d6c01d2")
+	)
+	(fp_rect
+		(start -22 -11)
+		(end 22 11)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "6dfac6b7-df57-4ba6-98db-f2667853fdc0")
+	)
+	(fp_line
+		(start -21.59 -10.541)
+		(end 21.59 -10.541)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "d4f7c09e-b225-40e3-a89c-a4b1e5e36ce8")
+	)
+	(fp_line
+		(start -21.59 10.541)
+		(end -21.59 -10.541)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "00cbf666-4db6-49d6-9a76-8694d9f92340")
+	)
+	(fp_line
+		(start 21.59 -10.541)
+		(end 21.59 10.541)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "dfb64434-48d3-46df-b7e0-9c8f627fcd44")
+	)
+	(fp_line
+		(start 21.59 10.541)
+		(end -21.59 10.541)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "6f1c2240-8fc1-452d-88d5-94d8f7ef923f")
+	)
+	(fp_circle
+		(center -14.986 -8.001)
+		(end -13.386 -8.001)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "1dfbc083-a6d3-487e-b8ec-e8e6739e6573")
+	)
+	(fp_circle
+		(center 14.986 8.001)
+		(end 16.586 8.001)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "36b6c6fc-62f2-485f-bbaf-a9c8423f3bf9")
+	)
+	(fp_text user "IN+"
+		(at -16 -5.5 0)
+		(layer "F.Fab")
+		(uuid "d4830fbc-499d-457d-80bf-a989371c7627")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "IN-"
+		(at -16 5.5 0)
+		(layer "F.Fab")
+		(uuid "835b4bc1-1749-4f9a-884e-c2bce830b410")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "MH1"
+		(at -14.986 -8.001 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "39db55f5-44a0-40bf-a9b6-9d6b71f78b31")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.1)
+			)
+		)
+	)
+	(fp_text user "MH2"
+		(at 14.986 8.001 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "6f856fca-3713-407a-ac0c-c94e48e625bb")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.1)
+			)
+		)
+	)
+	(fp_text user "OUT+"
+		(at 16 -5.5 0)
+		(layer "F.Fab")
+		(uuid "e157f0bd-2421-43c2-9cf1-353663cdcc1a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "OUT-"
+		(at 16 5.5 0)
+		(layer "F.Fab")
+		(uuid "2ac6bd38-cf25-436c-9fa0-78e230a60860")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "IN+" thru_hole rect
+		(at -20.32 -8.89)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0.102)
+		(uuid "789488b9-e509-4567-80f9-b9821d42e0b0")
+	)
+	(pad "IN-" thru_hole rect
+		(at -20.32 8.89)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0.102)
+		(uuid "499ec75d-972c-4ac4-bc05-e1eb8b417777")
+	)
+	(pad "OUT+" thru_hole rect
+		(at 20.32 -8.89)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0.102)
+		(uuid "68530a5b-e5ce-4aae-a80e-3cdb37848ebf")
+	)
+	(pad "OUT-" thru_hole rect
+		(at 20.32 8.89)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0.102)
+		(uuid "604fb3e9-23ca-46f0-b4c1-2bea72d5711e")
+	)
+	(embedded_fonts no)
+)
