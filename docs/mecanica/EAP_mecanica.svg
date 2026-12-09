@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1280" viewBox="0 0 2560 1280" role="img" aria-labelledby="title desc">
+<title id="title">EAP de Mecânica do Balloone</title>
+<desc id="desc">Estrutura hierárquica dos entregáveis mecânicos do robô Balloone: chassi, locomoção, ataque frontal, suporte do balão, integração física, fabricação, verificação e documentação.</desc>
+<defs><style>
+.bg{fill:#f5f7fb}.title{font:600 38px Arial,sans-serif;fill:#172b4d}.subtitle{font:400 18px Arial,sans-serif;fill:#52627a}
+.root{fill:#193453}.rootText{font:600 25px Arial,sans-serif;fill:#fff}.trunk{stroke:#8799b2;stroke-width:4;fill:none}.branch{stroke:#8799b2;stroke-width:3;fill:none}
+.head{stroke:#d4ddeb;stroke-width:2;rx:18}.headText{font:600 20px Arial,sans-serif;fill:#18304f}.headId{font:600 16px Arial,sans-serif;fill:#52627a}
+.leaf{fill:#fff;stroke:#cbd5e1;stroke-width:1.5;rx:12}.leafText{font:500 16px Arial,sans-serif;fill:#24364f}.leafId{font:600 14px Arial,sans-serif;fill:#52627a}
+.note{font:400 16px Arial,sans-serif;fill:#40516b}.foot{font:400 14px Arial,sans-serif;fill:#607089}
+</style></defs>
+<rect class="bg" width="2560" height="1280"/>
+<text class="title" x="1280" y="48" text-anchor="middle">Estrutura Analítica do Projeto - Mecânica</text>
+<text class="subtitle" x="1280" y="78" text-anchor="middle">Balloone • entregáveis do sistema mecânico</text>
+<rect class="root" x="830" y="105" width="900" height="78" rx="18"/>
+<text class="rootText" x="1280" y="153" text-anchor="middle">1. Sistema mecânico do Balloone</text>
+<path class="trunk" d="M1280 183 V225 M245 225 H2315"/>
+<path class="trunk" d="M245 225 V260 M659 225 V260 M1073 225 V260 M1487 225 V260 M1901 225 V260 M2315 225 V260"/>
+
+<rect class="head" x="48" y="260" width="394" height="96" fill="#dceaf8"/><text class="headId" x="245" y="288" text-anchor="middle">1.1</text><text class="headText" x="245" y="323" text-anchor="middle">Chassi e locomoção</text>
+<rect class="head" x="462" y="260" width="394" height="96" fill="#dcefe8"/><text class="headId" x="659" y="288" text-anchor="middle">1.2</text><text class="headText" x="659" y="323" text-anchor="middle">Mecanismo frontal de ataque</text>
+<rect class="head" x="876" y="260" width="394" height="96" fill="#fff0cc"/><text class="headId" x="1073" y="288" text-anchor="middle">1.3</text><text class="headText" x="1073" y="323" text-anchor="middle">Suporte do balão</text>
+<rect class="head" x="1290" y="260" width="394" height="96" fill="#e9e1f5"/><text class="headId" x="1487" y="288" text-anchor="middle">1.4</text><text class="headText" x="1487" y="323" text-anchor="middle">Acomodação da eletrônica</text>
+<rect class="head" x="1704" y="260" width="394" height="96" fill="#fbe4dc"/><text class="headId" x="1901" y="288" text-anchor="middle">1.5</text><text class="headText" x="1901" y="323" text-anchor="middle">Fabricação e montagem</text>
+<rect class="head" x="2118" y="260" width="394" height="96" fill="#e3e9f0"/><text class="headId" x="2315" y="288" text-anchor="middle">1.6</text><text class="headText" x="2315" y="323" text-anchor="middle">Verificação e documentação</text>
+
+<path class="branch" d="M245 356 V382 M66 382 H424 M66 382 V405 M66 535 V553 M66 683 V701"/>
+<path class="branch" d="M659 356 V382 M480 382 H838 M480 382 V405 M480 535 V553"/>
+<path class="branch" d="M1073 356 V382 M894 382 H1252 M894 382 V405 M894 535 V553 M894 683 V701"/>
+<path class="branch" d="M1487 356 V382 M1308 382 H1666 M1308 382 V405 M1308 535 V553 M1308 683 V701"/>
+<path class="branch" d="M1901 356 V382 M1722 382 H2080 M1722 382 V405 M1722 535 V553"/>
+<path class="branch" d="M2315 356 V382 M2136 382 H2494 M2136 382 V405 M2136 535 V553 M2136 683 V701 M2136 831 V849"/>
+
+<!-- 1.1 Chassi e locomocao -->
+<g><rect class="leaf" x="66" y="405" width="358" height="130"/><text class="leafId" x="84" y="430">1.1.1</text><text class="leafText" x="84" y="460"><tspan x="84">Chassi: comprimento max. 23 cm</tspan><tspan x="84" dy="22">e largura total max. 20 cm</tspan></text></g>
+<g><rect class="leaf" x="66" y="553" width="358" height="130"/><text class="leafId" x="84" y="578">1.1.2</text><text class="leafText" x="84" y="608"><tspan x="84">Base de locomoção e fixação</tspan><tspan x="84" dy="22">dos conjuntos de rodas</tspan></text></g>
+<g><rect class="leaf" x="66" y="701" width="358" height="130"/><text class="leafId" x="84" y="726">1.1.3</text><text class="leafText" x="84" y="756"><tspan x="84">Distribuição e equilíbrio dos</tspan><tspan x="84" dy="22">componentes na estrutura</tspan></text></g>
+
+<!-- 1.2 Ataque -->
+<g><rect class="leaf" x="480" y="405" width="358" height="130"/><text class="leafId" x="498" y="430">1.2.1</text><text class="leafText" x="498" y="460"><tspan x="498">Conjunto mecânico frontal</tspan><tspan x="498" dy="22">para estourar balões-alvo</tspan></text></g>
+<g><rect class="leaf" x="480" y="553" width="358" height="130"/><text class="leafId" x="498" y="578">1.2.2</text><text class="leafText" x="498" y="608"><tspan x="498">Fixação e posicionamento do</tspan><tspan x="498" dy="22">mecanismo: projeção horizontal</tspan><tspan x="498" dy="22">máxima de 25 cm</tspan></text></g>
+
+<!-- 1.3 Balao -->
+<g><rect class="leaf" x="894" y="405" width="358" height="130"/><text class="leafId" x="912" y="430">1.3.1</text><text class="leafText" x="912" y="460"><tspan x="912">Suporte e fixação do balão</tspan><tspan x="912" dy="22">do próprio robô</tspan></text></g>
+<g><rect class="leaf" x="894" y="553" width="358" height="130"/><text class="leafId" x="912" y="578">1.3.2</text><text class="leafText" x="912" y="608"><tspan x="912">Centro aprox. 11 cm acima da</tspan><tspan x="912" dy="22">ponta do suporte; balão 100%</tspan><tspan x="912" dy="22">exposto em todas as direções</tspan></text></g>
+<g><rect class="leaf" x="894" y="701" width="358" height="130"/><text class="leafId" x="912" y="726">1.3.3</text><text class="leafText" x="912" y="756"><tspan x="912">Troca rápida do balão e</tspan><tspan x="912" dy="22">acesso para manutenção</tspan></text></g>
+
+<!-- 1.4 Acomodacao eletronica -->
+<g><rect class="leaf" x="1308" y="405" width="358" height="130"/><text class="leafId" x="1326" y="430">1.4.1</text><text class="leafText" x="1326" y="460"><tspan x="1326">Alojamento e fixação da placa</tspan><tspan x="1326" dy="22">eletrônica e das baterias</tspan></text></g>
+<g><rect class="leaf" x="1308" y="553" width="358" height="130"/><text class="leafId" x="1326" y="578">1.4.2</text><text class="leafText" x="1326" y="608"><tspan x="1326">Fixação da chave física e</tspan><tspan x="1326" dy="22">suporte frontal da ESP32-CAM</tspan></text></g>
+<g><rect class="leaf" x="1308" y="701" width="358" height="130"/><text class="leafId" x="1326" y="726">1.4.3</text><text class="leafText" x="1326" y="756"><tspan x="1326">Interfaces de montagem e</tspan><tspan x="1326" dy="22">acesso para manutenção</tspan></text></g>
+
+<!-- 1.5 Fabricacao e montagem -->
+<g><rect class="leaf" x="1722" y="405" width="358" height="130"/><text class="leafId" x="1740" y="430">1.5.1</text><text class="leafText" x="1740" y="460"><tspan x="1740">Peças e componentes mecânicos</tspan><tspan x="1740" dy="22">fabricados para o projeto</tspan></text></g>
+<g><rect class="leaf" x="1722" y="553" width="358" height="130"/><text class="leafId" x="1740" y="578">1.5.2</text><text class="leafText" x="1740" y="608"><tspan x="1740">Conjunto mecânico montado</tspan><tspan x="1740" dy="22">e integrado ao chassi</tspan></text></g>
+
+<!-- 1.6 Verificacao e documentacao -->
+<g><rect class="leaf" x="2136" y="405" width="358" height="130"/><text class="leafId" x="2154" y="430">1.6.1</text><text class="leafText" x="2154" y="460"><tspan x="2154">Verificação dimensional e</tspan><tspan x="2154" dy="22">conformidade dos requisitos</tspan></text></g>
+<g><rect class="leaf" x="2136" y="553" width="358" height="130"/><text class="leafId" x="2154" y="578">1.6.2</text><text class="leafText" x="2154" y="608"><tspan x="2154">Locomoção, estabilidade e</tspan><tspan x="2154" dy="22">impactos ao longo de 3 rodadas</tspan></text></g>
+<g><rect class="leaf" x="2136" y="701" width="358" height="130"/><text class="leafId" x="2154" y="726">1.6.3</text><text class="leafText" x="2154" y="756"><tspan x="2154">Verificação da troca do balão</tspan><tspan x="2154" dy="22">e manutenção modular</tspan></text></g>
+<g><rect class="leaf" x="2136" y="849" width="358" height="130"/><text class="leafId" x="2154" y="874">1.6.4</text><text class="leafText" x="2154" y="904"><tspan x="2154">Desenhos, dimensões e</tspan><tspan x="2154" dy="22">documentação técnica mecânica</tspan></text></g>
+
+<text class="note" x="1280" y="1100" text-anchor="middle">Confirmar como a projeção frontal máxima de 25 cm se relaciona ao limite de 23 cm do comprimento do chassi.</text>
+<text class="foot" x="1280" y="1130" text-anchor="middle">A EAP descreve entregáveis. Critérios de aceite, responsáveis, dependências e métodos de fabricação ficam no dicionário da EAP.</text>
+</svg>
+
