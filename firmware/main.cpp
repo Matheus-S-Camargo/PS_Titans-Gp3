@@ -249,12 +249,12 @@ void tratarEventoWebSocket(
     const uint32_t idCliente = cliente->id();
 
     if (tipo == WS_EVT_CONNECT) {
+        uint32_t idEsperado = SEM_CONTROLADOR;
 
-        if (idControlador.load() == SEM_CONTROLADOR) {
+        if (idControlador.compare_exchange_strong(idEsperado, idCliente)) {
             joystickBloqueado = true;
             pararComandoDeMovimento();
             ultimaMensagemValidaMs = millis();
-            idControlador = idCliente;
 
             Serial.printf("Cliente #%u recebeu o controle\n", idCliente);
             cliente->text("CONTROL:GRANTED");
