@@ -3,6 +3,7 @@
 #include <ESPAsyncWebServer.h>
 #include <atomic>
 #include <cstring>
+#include <cstdio>
 #include "movimento.h"
 #include "protocolo.h"
 #include "esp_camera.h"
@@ -57,11 +58,12 @@ AsyncWebSocket websocket("/ws");
 constexpr uint32_t SEM_CONTROLADOR = 0;
 std::atomic<uint32_t> idControlador{SEM_CONTROLADOR};
 std::atomic<uint32_t> ultimaMensagemValidaMs{0};
-std::atomic<int> sentidoMotorEsquerdo{SEM_ACIONAMENTO};
-std::atomic<int> intensidadeMotorEsquerdo{0};
-std::atomic<int> sentidoMotorDireito{SEM_ACIONAMENTO};
-std::atomic<int> intensidadeMotorDireito{0};
-std::atomic<bool> freioAtivo{true};
+int sentidoMotorEsquerdo = SEM_ACIONAMENTO;
+int intensidadeMotorEsquerdo = 0;
+int sentidoMotorDireito = SEM_ACIONAMENTO;
+int intensidadeMotorDireito = 0;
+bool freioAtivo = true;
+portMUX_TYPE travaMotores = portMUX_INITIALIZER_UNLOCKED;
 std::atomic<bool> joystickBloqueado{true};
 bool pontoAcessoAtivo = false;
 bool estadoLedWifiAceso = false;
@@ -90,9 +92,8 @@ void atualizarLedWifi() {
 }
 
 void configurarPinoPwmMotor(uint8_t pino, uint8_t canal) {
-    ledcSetup(canal, FREQUENCIA_PWM_MOTORES_HZ, RESOLUCAO_PWM_MOTORES_BITS);
-    ledcAttachPin(pino, canal);
-    ledcWrite(canal, 0);
+    ledcAttachChannel(canal, FREQUENCIA_PWM_MOTORES_HZ, RESOLUCAO_PWM_MOTORES_BITS, canal);
+    ledcWriteChannel(canal, 0);
 }
 
 void aplicarSaidaMotor(
@@ -103,8 +104,8 @@ void aplicarSaidaMotor(
     bool freio
 ) {
     if (freio || sentido == SEM_ACIONAMENTO || intensidade <= 0) {
-        ledcWrite(canalA, 0);
-        ledcWrite(canalB, 0);
+        ledcWriteChannel(canalA, 0);
+        ledcWriteChannel(canalB, 0);
         return;
     }
 
@@ -112,43 +113,51 @@ void aplicarSaidaMotor(
     const int duty = map(intensidade, 0, 100, 0, PWM_MAXIMO);
 
     if (sentido == FRENTE) {
-        ledcWrite(canalA, duty);
-        ledcWrite(canalB, 0);
+        ledcWriteChannel(canalA, duty);
+        ledcWriteChannel(canalB, 0);
     } else if (sentido == RE) {
-        ledcWrite(canalA, 0);
-        ledcWrite(canalB, duty);
+        ledcWriteChannel(canalA, 0);
+        ledcWriteChannel(canalB, duty);
     } else {
-        ledcWrite(canalA, 0);
-        ledcWrite(canalB, 0);
+        ledcWriteChannel(canalA, 0);
+        ledcWriteChannel(canalB, 0);
     }
 }
 
 void atualizarSaidasMotores() {
-    const bool freio = freioAtivo.load();
+    portENTER_CRITICAL(&travaMotores);
+    const bool freio = freioAtivo;
+    const int sentidoEsquerdo = sentidoMotorEsquerdo;
+    const int intensidadeEsquerda = intensidadeMotorEsquerdo;
+    const int sentidoDireito = sentidoMotorDireito;
+    const int intensidadeDireita = intensidadeMotorDireito;
+    portEXIT_CRITICAL(&travaMotores);
 
     aplicarSaidaMotor(
         CANAL_IN1_MOTOR1,
         CANAL_IN2_MOTOR1,
-        sentidoMotorEsquerdo.load(),
-        intensidadeMotorEsquerdo.load(),
+        sentidoEsquerdo,
+        intensidadeEsquerda,
         freio
     );
 
     aplicarSaidaMotor(
         CANAL_IN1_MOTOR2,
         CANAL_IN2_MOTOR2,
-        sentidoMotorDireito.load(),
-        intensidadeMotorDireito.load(),
+        sentidoDireito,
+        intensidadeDireita,
         freio
     );
 }
 
 void pararComandoDeMovimento() {
+    portENTER_CRITICAL(&travaMotores);
     sentidoMotorEsquerdo = SEM_ACIONAMENTO;
     intensidadeMotorEsquerdo = 0;
     sentidoMotorDireito = SEM_ACIONAMENTO;
     intensidadeMotorDireito = 0;
     freioAtivo = true;
+    portEXIT_CRITICAL(&travaMotores);
 }
 
 void analisarMensagemDeControle(
@@ -213,12 +222,13 @@ void analisarMensagemDeControle(
     SaidaMotor saidaEsquerda = prepararSaidaMotor(comandos.esquerdo);
     SaidaMotor saidaDireita = prepararSaidaMotor(comandos.direito);
 
+    portENTER_CRITICAL(&travaMotores);
     sentidoMotorEsquerdo = saidaEsquerda.sentido;
     intensidadeMotorEsquerdo = saidaEsquerda.intensidade;
     sentidoMotorDireito = saidaDireita.sentido;
     intensidadeMotorDireito = saidaDireita.intensidade;
-
     freioAtivo = false;
+    portEXIT_CRITICAL(&travaMotores);
 }
 
 void tratarEventoWebSocket(
@@ -234,12 +244,12 @@ void tratarEventoWebSocket(
     const uint32_t idCliente = cliente->id();
 
     if (tipo == WS_EVT_CONNECT) {
-        uint32_t idEsperado = SEM_CONTROLADOR;
 
-        if (idControlador.compare_exchange_strong(idEsperado, idCliente)) {
+        if (idControlador.load() == SEM_CONTROLADOR) {
             joystickBloqueado = true;
             pararComandoDeMovimento();
             ultimaMensagemValidaMs = millis();
+            idControlador = idCliente;
 
             Serial.printf("Cliente #%u recebeu o controle\n", idCliente);
             cliente->text("CONTROL:GRANTED");
@@ -427,13 +437,13 @@ void iniciarServidorDeCamera() {
 
 void setup() {
     Serial.begin(115200);
-    cameraInicializada = iniciarCamera();
     pinMode(PINO_LED_WIFI, OUTPUT);
     digitalWrite(PINO_LED_WIFI, HIGH);
     configurarPinoPwmMotor(PINO_IN1_MOTOR1, CANAL_IN1_MOTOR1);
     configurarPinoPwmMotor(PINO_IN2_MOTOR1, CANAL_IN2_MOTOR1);
     configurarPinoPwmMotor(PINO_IN1_MOTOR2, CANAL_IN1_MOTOR2);
     configurarPinoPwmMotor(PINO_IN2_MOTOR2, CANAL_IN2_MOTOR2);
+    cameraInicializada = iniciarCamera();
     WiFi.mode(WIFI_AP);
 
     if (!WiFi.softAP(nomeRede, senhaRede)) {
