@@ -92,7 +92,12 @@ void atualizarLedWifi() {
 }
 
 void configurarPinoPwmMotor(uint8_t pino, uint8_t canal) {
-    ledcAttachChannel(canal, FREQUENCIA_PWM_MOTORES_HZ, RESOLUCAO_PWM_MOTORES_BITS, canal);
+    ledcAttachChannel(
+        pino,
+        FREQUENCIA_PWM_MOTORES_HZ,
+        RESOLUCAO_PWM_MOTORES_BITS,
+        canal
+    );
     ledcWriteChannel(canal, 0);
 }
 
