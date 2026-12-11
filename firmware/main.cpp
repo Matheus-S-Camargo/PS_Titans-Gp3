@@ -92,13 +92,13 @@ void atualizarLedWifi() {
 }
 
 void configurarPinoPwmMotor(uint8_t pino, uint8_t canal) {
-    ledcAttachChannel(
-        pino,
+    ledcSetup(
+        canal,
         FREQUENCIA_PWM_MOTORES_HZ,
-        RESOLUCAO_PWM_MOTORES_BITS,
-        canal
+        RESOLUCAO_PWM_MOTORES_BITS
     );
-    ledcWriteChannel(canal, 0);
+    ledcAttachPin(pino, canal);
+    ledcWrite(canal, 0);
 }
 
 void aplicarSaidaMotor(
@@ -109,8 +109,8 @@ void aplicarSaidaMotor(
     bool freio
 ) {
     if (freio || sentido == SEM_ACIONAMENTO || intensidade <= 0) {
-        ledcWriteChannel(canalA, 0);
-        ledcWriteChannel(canalB, 0);
+        ledcWrite(canalA, 0);
+        ledcWrite(canalB, 0);
         return;
     }
 
@@ -118,14 +118,14 @@ void aplicarSaidaMotor(
     const int duty = map(intensidade, 0, 100, 0, PWM_MAXIMO);
 
     if (sentido == FRENTE) {
-        ledcWriteChannel(canalA, duty);
-        ledcWriteChannel(canalB, 0);
+        ledcWrite(canalA, duty);
+        ledcWrite(canalB, 0);
     } else if (sentido == RE) {
-        ledcWriteChannel(canalA, 0);
-        ledcWriteChannel(canalB, duty);
+        ledcWrite(canalA, 0);
+        ledcWrite(canalB, duty);
     } else {
-        ledcWriteChannel(canalA, 0);
-        ledcWriteChannel(canalB, 0);
+        ledcWrite(canalA, 0);
+        ledcWrite(canalB, 0);
     }
 }
 
