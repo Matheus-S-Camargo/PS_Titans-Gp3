@@ -1,4 +1,4 @@
-#include <Arduino.h>
+﻿#include <Arduino.h>
 #include <WiFi.h>
 #include <ESPAsyncWebServer.h>
 #include <atomic>
@@ -92,7 +92,7 @@ void atualizarLedWifi() {
 }
 
 void configurarPinoPwmMotor(uint8_t pino, uint8_t canal) {
-    ledcAttachChannel(canal, FREQUENCIA_PWM_MOTORES_HZ, RESOLUCAO_PWM_MOTORES_BITS, canal);
+    ledcAttachChannel(pino, FREQUENCIA_PWM_MOTORES_HZ, RESOLUCAO_PWM_MOTORES_BITS, canal);
     ledcWriteChannel(canal, 0);
 }
 
@@ -326,8 +326,8 @@ bool iniciarCamera() {
     config.pixel_format = PIXFORMAT_JPEG;
     config.frame_size = FRAMESIZE_QVGA;
     config.jpeg_quality = 12;
-    config.fb_count = 1;
-    config.grab_mode = CAMERA_GRAB_WHEN_EMPTY;
+    config.fb_count = 2;
+    config.grab_mode = CAMERA_GRAB_LATEST;
     config.fb_location = psramFound()
         ? CAMERA_FB_IN_PSRAM
         : CAMERA_FB_IN_DRAM;
