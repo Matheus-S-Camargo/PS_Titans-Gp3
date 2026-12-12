@@ -324,7 +324,7 @@ bool iniciarCamera() {
 
     config.xclk_freq_hz = 20000000;
     config.pixel_format = PIXFORMAT_JPEG;
-    config.frame_size = FRAMESIZE_QVGA;
+    config.frame_size = FRAMESIZE_QCIF;
     config.jpeg_quality = 15;
     config.fb_count = 2;
     config.grab_mode = CAMERA_GRAB_LATEST;
