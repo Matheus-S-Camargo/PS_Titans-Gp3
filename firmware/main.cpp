@@ -325,7 +325,7 @@ bool iniciarCamera() {
     config.xclk_freq_hz = 20000000;
     config.pixel_format = PIXFORMAT_JPEG;
     config.frame_size = FRAMESIZE_QVGA;
-    config.jpeg_quality = 12;
+    config.jpeg_quality = 15;
     config.fb_count = 2;
     config.grab_mode = CAMERA_GRAB_LATEST;
     config.fb_location = psramFound()
@@ -364,7 +364,11 @@ esp_err_t tratarStreamCamera(httpd_req_t *req) {
 
     httpd_resp_set_hdr(req, "Access-Control-Allow-Origin", "*");
 
+    const TickType_t intervaloQuadro = pdMS_TO_TICKS(66); // ~15 fps
+    TickType_t ultimoQuadro = xTaskGetTickCount();
+
     while (true) {
+        vTaskDelayUntil(&ultimoQuadro, intervaloQuadro);
         camera_fb_t *quadro = esp_camera_fb_get();
 
         if (quadro == nullptr) {
@@ -446,7 +450,7 @@ void setup() {
     cameraInicializada = iniciarCamera();
     WiFi.mode(WIFI_AP);
 
-    if (!WiFi.softAP(nomeRede, senhaRede)) {
+    if (!WiFi.softAP(nomeRede, senhaRede, 6)) {
         Serial.println("Falha ao iniciar o ponto de acesso");
         return;
     }
